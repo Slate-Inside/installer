@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Raye Setup's pages: both languages say everything, and settings.conf,
+"""Slate Setup's pages: both languages say everything, and settings.conf,
 strings.js (the stages of the top bar) and the page files agree."""
 import pathlib
 import re
 
 REPO = pathlib.Path(__file__).parent.parent
 ETC = REPO / "etc/calamares"
-BRANDING = ETC / "branding/raye"
+BRANDING = ETC / "branding/slate"
 STRINGS = (BRANDING / "strings.js").read_text()
 LANGUAGE = (BRANDING / "pages/Language.qml").read_text()
-PREFLIGHT = (REPO / "usr/libexec/raye-preflight").read_text()
+PREFLIGHT = (REPO / "usr/libexec/slate-preflight").read_text()
 
 
 def js_list(name):
@@ -20,18 +20,18 @@ def js_list(name):
 
 
 def preflight_findings():
-    """Every word raye-preflight can print as the first field of a line.
+    """Every word slate-preflight can print as the first field of a line.
 
     Two shapes, and both have to be read. A pattern that knows only one of
     them finds a subset and says nothing: the first version of this
     function was anchored at the start of a line and saw ONE word out of
-    three, because raye-preflight writes some of them after a && on the
+    three, because slate-preflight writes some of them after a && on the
     same line. The second shape is ntfs_finding(), whose case arms echo the
     word alone and whose caller prints it.
     """
     direct = re.findall(r'echo "([a-z-]+) \$', PREFLIGHT)
     block = re.search(r"ntfs_finding\(\) \{(.*?)\n\}", PREFLIGHT, re.S)
-    assert block, "raye-preflight no longer classifies NTFS volumes"
+    assert block, "slate-preflight no longer classifies NTFS volumes"
     classified = re.findall(r'echo "([a-z-]+)"', block.group(1))
     assert classified, "ntfs_finding() names no finding at all"
     return sorted(set(direct) | set(classified))
@@ -41,13 +41,13 @@ STEP_OF = {
     "welcomeq": "language",
     "localeq": "region",
     "keyboardq": "keyboard",
-    "notesqml@raye_network": "network",
-    "notesqml@raye_disk": "disk",
-    "notesqml@raye_device": "device",
-    "notesqml@raye_account": "account",
+    "notesqml@slate_network": "network",
+    "notesqml@slate_disk": "disk",
+    "notesqml@slate_device": "device",
+    "notesqml@slate_account": "account",
     "usersq": "user",
-    "notesqml@raye_privacy": "privacy",
-    "notesqml@raye_desktop": "desktop",
+    "notesqml@slate_privacy": "privacy",
+    "notesqml@slate_desktop": "desktop",
     "summaryq": "ready",
     "finishedq": "done",
 }
@@ -139,7 +139,7 @@ def test_pages_calamares_loads_import_nothing_heavy():
         imports = re.findall(r"^import (.*)$", page_file(entry).read_text(), re.M)
         assert imports == ['"components"'], (entry, imports)
     lazy = (BRANDING / "components/LazyPage.qml").read_text()
-    assert "org.raye" not in lazy
+    assert "org.slate" not in lazy
 
 
 def test_qml_pages_are_found_in_the_branding_folder():
@@ -174,7 +174,7 @@ def test_setup_choices_job_runs_after_the_clock_and_the_account():
     conf = (ETC / "settings.conf").read_text()
     exec_part = conf.split("- exec:", 1)[1].split("- show:", 1)[0]
     jobs = [line[4:].strip() for line in exec_part.splitlines() if line.startswith("  - ")]
-    at = jobs.index("rayesetupchoices")
+    at = jobs.index("slatesetupchoices")
     assert jobs.index("hwclock") < at
     assert jobs.index("usersq") < at
     assert at < jobs.index("initramfs")
@@ -188,7 +188,7 @@ def exec_jobs():
 
 def test_desktop_job_runs_after_the_account_and_the_package_lists():
     jobs = exec_jobs()
-    at = jobs.index("rayedesktop")
+    at = jobs.index("slatedesktop")
     # the account and the sign-in screen's settings exist, and apt has read
     # the online lists when there is a network
     for before in ("usersq", "displaymanager", "packages"):
@@ -234,7 +234,7 @@ def test_the_warning_card_takes_its_title_from_one_function():
         "the page must not pick the title itself"
     )
     windows = set(js_list("windowsFindings"))
-    # a ratchet, like OWED in debian/test_raye_paths.py: a finding joins
+    # a ratchet, like OWED in debian/test_slate_paths.py: a finding joins
     # the Windows title by a deliberate act, never by being added nearby
     assert windows == {"bitlocker", "hibernated", "ntfs-dirty", "ntfs-check"}, (
         "raise or lower this set on purpose: it decides which findings let "
@@ -246,26 +246,26 @@ def test_the_warning_card_takes_its_title_from_one_function():
     assert "shared-efi" not in windows
 
 
-def test_every_finding_raye_preflight_prints_has_words_in_both_languages():
+def test_every_finding_slate_preflight_prints_has_words_in_both_languages():
     """The card shows the findings it knows and drops the rest. A word
-    raye-preflight grows and strings.js has never heard of is therefore
+    slate-preflight grows and strings.js has never heard of is therefore
     invisible: the disk nobody understood becomes silence. Found by
     reading both files, 2026-11-06.
     """
     en, fr = language_keys("en"), language_keys("fr")
     found = preflight_findings()
-    assert found, "no echo line of raye-preflight was recognised"
+    assert found, "no echo line of slate-preflight was recognised"
     known = js_list("diskFindings")
     for word in found:
         assert word in known, (
-            f"raye-preflight prints {word!r} and strings.js diskFindings does "
+            f"slate-preflight prints {word!r} and strings.js diskFindings does "
             "not list it: the language page would drop the line"
         )
         key = re.sub(r"-([a-z])", lambda m: m.group(1).upper(), word)
         assert key in en and key in fr, (key, word)
 
 
-def test_no_finding_is_listed_that_raye_preflight_never_prints():
+def test_no_finding_is_listed_that_slate_preflight_never_prints():
     """Dead wording reads like a case that is covered."""
     assert sorted(js_list("diskFindings")) == preflight_findings()
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The page shown while Raye installs (etc/calamares/branding/raye/show.qml).
+"""The page shown while Slate installs (etc/calamares/branding/slate/show.qml).
 
 What Calamares really gives this page, measured on 3.3.14 (2026-11-06):
 
@@ -26,11 +26,11 @@ import pathlib
 import re
 
 REPO = pathlib.Path(__file__).parent.parent
-BRANDING = REPO / "etc/calamares/branding/raye"
+BRANDING = REPO / "etc/calamares/branding/slate"
 SHOW = (BRANDING / "show.qml").read_text()
 STRINGS = (BRANDING / "strings.js").read_text()
 STYLESHEET = (BRANDING / "stylesheet.qss").read_text()
-RUN = (REPO / "usr/libexec/raye-setup-run").read_text()
+RUN = (REPO / "usr/libexec/slate-setup-run").read_text()
 
 # show.qml with its comments taken out: the checks below are about what the
 # page DOES, and the comments are free to discuss what it must not do.
@@ -42,7 +42,7 @@ LOG = "file:///root/.cache/calamares/session.log"
 
 def test_the_page_claims_no_stage_before_it_has_read_one():
     """It used to start at installDisk. Anyone whose log could not be read
-    -- a moved path, a missing XHR permission -- was told Raye was
+    -- a moved path, a missing XHR permission -- was told Slate was
     partitioning their disk, and told it for the whole install.
     """
     assert re.search(r'^\s*property string stage: ""$', SHOW, re.M), (
@@ -119,7 +119,7 @@ def test_nothing_moves_the_log_out_from_under_the_page():
     other half -- without it the read is refused.
     """
     preserved = re.search(r"--preserve-env=([A-Za-z0-9_,]+)", RUN)
-    assert preserved, "raye-setup-run no longer starts Calamares with sudo"
+    assert preserved, "slate-setup-run no longer starts Calamares with sudo"
     carried = preserved.group(1).split(",")
     for variable in ("HOME", "XDG_CACHE_HOME"):
         assert variable not in carried, (
@@ -132,7 +132,7 @@ def test_nothing_moves_the_log_out_from_under_the_page():
     )
 
 
-# The pictures are screens of Raye, with Raye's own words on them, so each
+# The pictures are screens of Slate, with Slate's own words on them, so each
 # language gets its own set: a French install showing "Pinned" and "Check for
 # updates" looks like the translation stopped halfway. One entry per picture
 # in show.qml, one folder per language strings.js knows.

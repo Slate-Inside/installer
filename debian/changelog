@@ -1,14 +1,14 @@
-calamares-settings-raye (1.0.5) resolute; urgency=medium
+calamares-settings-slate (1.0.5) resolute; urgency=medium
 
   * The install slideshow shows the same screenshots of the real system as
-    the website: Start, File Explorer and Raye Update in Settings.
-  * Reinstalling over Raye (Replace, or Keep my files) reuses the EFI
+    the website: Start, File Explorer and Slate Update in Settings.
+  * Reinstalling over Slate (Replace, or Keep my files) reuses the EFI
     partition of the system it replaces instead of making a second one, so
     the PC no longer reboots in a loop when its boot entries are reset.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 20:15:07 +0000
 
-calamares-settings-raye (1.0.4) resolute; urgency=medium
+calamares-settings-slate (1.0.4) resolute; urgency=medium
 
   * A PC installed in Compatibility mode keeps intel_iommu=off and
     intremap=off after the installation.
@@ -18,44 +18,44 @@ calamares-settings-raye (1.0.4) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 13:30:00 +0000
 
-calamares-settings-raye (1.0.3) resolute; urgency=medium
+calamares-settings-slate (1.0.3) resolute; urgency=medium
 
-  * Add Ukrainian localization for Raye Setup and First Run.
+  * Add Ukrainian localization for Slate Setup and First Run.
   * First Run: offer the recovery key again when skipped, save it in full,
     and show it formatted as it is typed.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 06 Dec 2026 21:40:00 +0000
 
-calamares-settings-raye (1.0.1) resolute; urgency=medium
+calamares-settings-slate (1.0.1) resolute; urgency=medium
 
   * After the first sign-in, a short Welcome helps finish setting up the PC:
-    drivers, updates, apps, Raye account, look and help. It shows once and
+    drivers, updates, apps, Slate account, look and help. It shows once and
     opens again from Start.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 04:20:00 +0000
 
-calamares-settings-raye (1.0~rc3) resolute; urgency=medium
+calamares-settings-slate (1.0~rc3) resolute; urgency=medium
 
   * With Secure Boot on, the last page of Setup shows the code for the blue
     screen after the restart and waits for Restart now.
-  * On a PC that starts in its old BIOS mode, Raye now keeps the boot loader
+  * On a PC that starts in its old BIOS mode, Slate now keeps the boot loader
     up to date when GRUB is updated.
   * The recovery key now opens the disk typed with or without its dashes,
     and a wrong password at startup is refused faster.
   * The disk password screen at startup types with the keyboard layout
     picked in Setup.
-  * Raye Setup offers Spanish, German, Brazilian Portuguese and Italian, and
+  * Slate Setup offers Spanish, German, Brazilian Portuguese and Italian, and
     the first sign-in welcome speaks them.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 26 Nov 2026 03:00:00 +0000
 
-calamares-settings-raye (1.0~rc2) resolute; urgency=medium
+calamares-settings-slate (1.0~rc2) resolute; urgency=medium
 
-  * The installer says Raye Linux 1.0.
+  * The installer says SlateOS 1.0.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 19:30:00 +0000
 
-calamares-settings-raye (1.0~rc1) resolute; urgency=medium
+calamares-settings-slate (1.0~rc1) resolute; urgency=medium
 
   * The installer shows the new logo.
   * The accessibility button's icon is centered.
@@ -64,7 +64,7 @@ calamares-settings-raye (1.0~rc1) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 12:00:00 +0000
 
-calamares-settings-raye (1.0~beta2) resolute; urgency=medium
+calamares-settings-slate (1.0~beta2) resolute; urgency=medium
 
   * Setup asks which desktop to use, KDE Plasma or Hyprland, and installs
     Hyprland from the USB stick when it is picked.
@@ -87,7 +87,7 @@ calamares-settings-raye (1.0~beta2) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 10:00:00 +0000
 
-calamares-settings-raye (1.0~beta1) resolute; urgency=high
+calamares-settings-slate (1.0~beta1) resolute; urgency=high
 
   * Install next to another Linux: ext4 and btrfs volumes can be made
     smaller, XFS, encrypted and LVM ones say why not, and a disk whose EFI
@@ -96,7 +96,7 @@ calamares-settings-raye (1.0~beta1) resolute; urgency=high
     partition).
   * A box asks before a disk is erased, a partition deleted or a volume made
     smaller. A stick that can't be read says to write it again.
-  * Try Raye Linux from the USB stick: the desktop without Setup, Install
+  * Try SlateOS from the USB stick: the desktop without Setup, Install
     on the desktop and in Start, the PC's disks read-only, nothing kept.
   * Setup can replace another Linux or Windows and keep your Desktop,
     Documents, Downloads, Music, Pictures and Videos, copied and checked
@@ -104,23 +104,23 @@ calamares-settings-raye (1.0~beta1) resolute; urgency=high
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 06:00:00 +0000
 
-calamares-settings-raye (0.5.2~beta1) resolute; urgency=high
+calamares-settings-slate (0.5.2~beta1) resolute; urgency=high
 
   * An install made in Safe graphics starts on the graphics ladder
     (amdgpu.dc=0, then nomodeset by itself) instead of nomodeset for good.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 18 Nov 2026 11:55:25 +0000
 
-calamares-settings-raye (0.5.1~beta1) resolute; urgency=medium
+calamares-settings-slate (0.5.1~beta1) resolute; urgency=medium
 
   * A system installed from the Safe graphics entry keeps nomodeset on
     its kernel command line.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 15 Nov 2026 14:58:53 +0000
 
-calamares-settings-raye (0.5~beta1) resolute; urgency=medium
+calamares-settings-slate (0.5~beta1) resolute; urgency=medium
 
-  * The installer says Raye Linux 0.5 Beta Alpenglow.
+  * The installer says SlateOS 0.5 Beta Alpenglow.
   * Unencrypted installs get a separate ext4 /boot too, so the boot menu
     stays hidden at start (Esc or Shift still opens it).
   * Setup speaks of root, not administrator, except in the chkdsk
@@ -135,16 +135,16 @@ calamares-settings-raye (0.5~beta1) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 12 Nov 2026 20:42:05 +0000
 
-calamares-settings-raye (0.3~beta1) resolute; urgency=medium
+calamares-settings-slate (0.3~beta1) resolute; urgency=medium
 
-  * The installer says Raye Linux 0.3 Beta.
+  * The installer says SlateOS 0.3 Beta.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 11 Nov 2026 13:00:19 +0000
 
-calamares-settings-raye (0.2~beta1) resolute; urgency=medium
+calamares-settings-slate (0.2~beta1) resolute; urgency=medium
 
-  * The installer says Raye Linux 0.2 Beta.
-  * Raye draws the disk page and writes the disk itself, and never erases a
+  * The installer says SlateOS 0.2 Beta.
+  * Slate draws the disk page and writes the disk itself, and never erases a
     disk it could not read.
   * The disk page stops waiting when the scan never answers, and the disk
     password line says nothing wrong before anything is typed.
@@ -157,17 +157,17 @@ calamares-settings-raye (0.2~beta1) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 08 Nov 2026 11:07:43 +0000
 
-calamares-settings-raye (0.1~dev7) resolute; urgency=medium
+calamares-settings-slate (0.1~dev7) resolute; urgency=medium
 
-  * The first window after an encrypted install is a Raye window again.
+  * The first window after an encrypted install is a Slate window again.
     It was a kdialog --msgbox left in ~/.config/autostart by the
     encryption job, carrying the 48 digits that open the disk in plain
     text, with one OK button: nothing to copy them with, nothing to keep
-    them in, and none of the Raye look, since kdialog is a QtWidgets
-    program and the Raye look is the QML module org.raye.setup. The job
-    only ever showed that box because /usr/bin/raye-first-run was not
+    them in, and none of the Slate look, since kdialog is a QtWidgets
+    program and the Slate look is the QML module org.slate.setup. The job
+    only ever showed that box because /usr/bin/slate-first-run was not
     there; it is now, so the branch turns itself off.
-  * raye-first-run ships its first page: the recovery key in groups of
+  * slate-first-run ships its first page: the recovery key in groups of
     six on the night background, Copy, "Save a copy...", a sentence
     saying what the key is for, and a Done that waits until the person
     says the key is written down. Esc leaves it for the next sign-in.
@@ -176,31 +176,31 @@ calamares-settings-raye (0.1~dev7) resolute; urgency=medium
     the notice removed its own files whatever kdialog's exit status was,
     so the day kdialog goes the one message about the key would have
     vanished without a word.
-  * OWED in debian/test_raye_paths.py goes from 12 to 11:
-    etc/xdg/autostart/raye-first-run.desktop is no longer owed.
+  * OWED in debian/test_slate_paths.py goes from 12 to 11:
+    etc/xdg/autostart/slate-first-run.desktop is no longer owed.
   * OWED goes from 11 to 10, and the ratchet now measures something it
-    could not measure before. debian/raye-paths carried a "?" on
-    debian/tmp/usr/bin/raye-first-run while app/firstrun was written and
+    could not measure before. debian/slate-paths carried a "?" on
+    debian/tmp/usr/bin/slate-first-run while app/firstrun was written and
     installed exactly that binary; the marker was stale, and the test
     could not have noticed, because it asked whether a BUILD OUTPUT
     exists and a build output never exists outside a package build. Both
     debian/tmp entries were therefore owed forever, whatever anybody
-    wrote. raye_paths.producing_part() now answers for them -- which part
-    of RAYE_PARTS installs the file, read from CMakeLists.txt and not
+    wrote. slate_paths.producing_part() now answers for them -- which part
+    of SLATE_PARTS installs the file, read from CMakeLists.txt and not
     copied -- so the day app/setup lands the figure comes down by itself.
-  * raye-paths stops reporting a build output it cannot see as a missing
-    part. Under RAYE_PATHS_STRICT=1 outside a package build it said
-    "debian/tmp/usr/bin/raye-first-run: missing" about a file whose part
+  * slate-paths stops reporting a build output it cannot see as a missing
+    part. Under SLATE_PATHS_STRICT=1 outside a package build it said
+    "debian/tmp/usr/bin/slate-first-run: missing" about a file whose part
     was written: an error about its own working conditions, read as an
     answer about the tree. Such an entry is now reported under its own
     word, NOT JUDGED HERE, on stderr and with the count -- not folded in
     with the notes, where a gate comes to look green over something it
     never looked at. And a build output that really has no part now says
-    so: "no part of RAYE_PARTS installs it".
+    so: "no part of SLATE_PARTS installs it".
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 06 Nov 2026 12:00:00 +0000
 
-calamares-settings-raye (0.1~dev6) resolute; urgency=medium
+calamares-settings-slate (0.1~dev6) resolute; urgency=medium
 
   * Installing next to Windows is no longer refused. The disk page would
     not go on when the EFI partition already on the disk was smaller
@@ -216,18 +216,18 @@ calamares-settings-raye (0.1~dev6) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 04 Nov 2026 12:27:31 +0000
 
-calamares-settings-raye (0.1~dev5) resolute; urgency=medium
+calamares-settings-slate (0.1~dev5) resolute; urgency=medium
 
   * TPM unlock works on chips with only the SHA-256 bank, which is most
     of them.
-  * Wi-Fi page and side bar in the Raye night colours.
-  * About shows Raye first; the installer's licence sits behind a link.
+  * Wi-Fi page and side bar in the Slate night colours.
+  * About shows Slate first; the installer's licence sits behind a link.
   * No automatic login when the TPM opens the disk: a stolen laptop
     would otherwise start on its owner's desktop.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 29 Oct 2026 00:16:00 -0400
 
-calamares-settings-raye (0.1~dev4) resolute; urgency=medium
+calamares-settings-slate (0.1~dev4) resolute; urgency=medium
 
   * Wi-Fi is now a page of the installer, right after the language and
     the keyboard. Once online, the time zone is set from the location;
@@ -243,24 +243,24 @@ calamares-settings-raye (0.1~dev4) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 28 Oct 2026 20:44:29 -0400
 
-calamares-settings-raye (0.1~dev3) resolute; urgency=medium
+calamares-settings-slate (0.1~dev3) resolute; urgency=medium
 
   * After the install, the computer starts the new system next, even
-    with the USB stick still in (BootNext), and Raye is first in the
-    boot order. Old Raye boot entries are cleaned up.
+    with the USB stick still in (BootNext), and Slate is first in the
+    boot order. Old Slate boot entries are cleaned up.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 28 Oct 2026 18:34:58 -0400
 
-calamares-settings-raye (0.1~dev2) resolute; urgency=medium
+calamares-settings-slate (0.1~dev2) resolute; urgency=medium
 
   * Depend on rsync, the installer needs it to copy the system.
   * Dark background for the whole slideshow.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 28 Oct 2026 16:51:19 -0400
 
-calamares-settings-raye (0.1~dev1) resolute; urgency=medium
+calamares-settings-slate (0.1~dev1) resolute; urgency=medium
 
-  * First Raye installer: language, keyboard, time zone from the network,
+  * First Slate installer: language, keyboard, time zone from the network,
     one-click whole-disk install on btrfs, user account.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 28 Oct 2026 14:10:00 -0400

@@ -1,0 +1,97 @@
+#!/bin/sh
+# The "Try SlateOS" session of the USB stick (slate-try.desktop, picked by
+# casper-bottom/16slate_setup when the boot entry passes slate.try): the full
+# desktop as the live account, with Install SlateOS on the desktop and
+# first in Start. Everything lives in RAM and is gone at the next start.
+#
+#   slate-try-session          set the account up, then start Plasma
+#   slate-try-session notice   the note that nothing is kept (autostart)
+#
+# Nothing here may stop the desktop from starting: every step is allowed
+# to fail.
+
+apps=${SLATE_APPS:-/usr/share/applications}
+sessions=${SLATE_SESSIONS:-/usr/share/wayland-sessions}
+install=${SLATE_INSTALL:-/usr/bin/slate-install}
+config=${XDG_CONFIG_HOME:-$HOME/.config}
+
+french() {
+    case ${LANGUAGE:-${LANG:-}} in
+        fr*) return 0 ;;
+    esac
+    return 1
+}
+
+notice() {
+    if french; then
+        title="Vous essayez SlateOS"
+        body="Rien n'est conservé : ce que vous faites ici disparaît au redémarrage du PC. Les disques de votre PC s'ouvrent en lecture seule, rien n'y est modifié. Pour garder Slate, installez-le."
+        button="Installer SlateOS"
+    else
+        title="You're trying SlateOS"
+        body="Nothing is kept: what you do here is gone when the PC restarts. Your PC's own drives open read-only, so nothing on them changes. To keep Slate, install it."
+        button="Install SlateOS"
+    fi
+    # Plasma's notification server can come up a little after autostart;
+    # a critical notice stays until it is closed
+    tries=0
+    while [ "$tries" -lt 10 ]; do
+        if answer=$(notify-send --app-name="SlateOS" --icon=slate-eye \
+                --urgency=critical --wait --action=install="$button" \
+                "$title" "$body" 2>/dev/null); then
+            [ "$answer" = install ] && exec "$install"
+            exit 0
+        fi
+        tries=$((tries + 1))
+        sleep 3
+    done
+    exit 0
+}
+
+[ "${1:-}" = notice ] && notice
+
+# Install SlateOS on the desktop. Ask xdg-user-dirs where the desktop
+# is: in French it is ~/Bureau, not the ~/Desktop casper makes.
+xdg-user-dirs-update >/dev/null 2>&1
+folder=$(xdg-user-dir DESKTOP 2>/dev/null)
+[ -n "$folder" ] || folder=$HOME/Desktop
+if mkdir -p "$folder" && cp "$apps/slate-install.desktop" "$folder/slate-install.desktop"; then
+    # executable, or Plasma asks whether to trust it before running it
+    chmod 0755 "$folder/slate-install.desktop"
+fi
+
+# and first in Start, in front of the usual pins
+pins=$(kreadconfig6 --file slateshellrc --group Start --key Pinned 2>/dev/null)
+case ",$pins," in
+    *,slate-install.desktop,*) ;;
+    *) kwriteconfig6 --file slateshellrc --group Start --key Pinned \
+           "slate-install.desktop${pins:+,$pins}" >/dev/null 2>&1 ;;
+esac
+
+# The screen locks when it turns off on Slate; here that would ask for a
+# password the live account does not have.
+kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock false >/dev/null 2>&1
+kwriteconfig6 --file kscreenlockerrc --group Daemon --key LockOnResume false >/dev/null 2>&1
+for profile in AC Battery LowBattery; do
+    kwriteconfig6 --file powerdevilrc --group "$profile" --group Display \
+        --key LockBeforeTurnOffDisplay false >/dev/null 2>&1
+done
+
+# the note, once the desktop and its notifications are up
+if mkdir -p "$config/autostart"; then
+    cat > "$config/autostart/slate-try-notice.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Trying SlateOS
+Name[fr]=Essai de SlateOS
+Exec=/usr/libexec/slate-try-session notice
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2
+EOF
+fi
+
+# the same command as Plasma's own session file
+plasma=$(sed -n 's/^Exec=//p' "$sessions/plasma.desktop" 2>/dev/null | head -1)
+[ -n "$plasma" ] || plasma=/usr/bin/startplasma-wayland
+exec $plasma

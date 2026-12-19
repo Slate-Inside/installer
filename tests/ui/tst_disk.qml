@@ -1,13 +1,13 @@
 // The disk page: words, picture and answer, on made-up disks, in both
-// languages. What may be offered is tested in tests/test_rayedisk_core.py;
+// languages. What may be offered is tested in tests/test_slatedisk_core.py;
 // this holds what the page does with an offer.
 import QtQuick
 import QtTest
 import io.calamares.core 1.0
-import org.raye.setup
+import org.slate.setup
 
-import "../../etc/calamares/branding/raye/strings.js" as S
-import "../../etc/calamares/branding/raye/components/DiskLogic.js" as Logic
+import "../../etc/calamares/branding/slate/strings.js" as S
+import "../../etc/calamares/branding/slate/components/DiskLogic.js" as Logic
 
 Item {
 width: 1280
@@ -39,7 +39,7 @@ TestCase {
     function page(disks) {
         ViewManager.currentStepIndex = S.steps.indexOf("disk")
         loader.source = ""
-        loader.source = "../../etc/calamares/branding/raye/pages/Disk.qml"
+        loader.source = "../../etc/calamares/branding/slate/pages/Disk.qml"
         const made = loader.item
         made.report = { firmware: "efi", disks: disks }
         made.scanning = false
@@ -80,7 +80,7 @@ TestCase {
     function test_a_scan_that_never_answers_stops_the_spinner() {
         ViewManager.currentStepIndex = S.steps.indexOf("disk")
         loader.source = ""
-        loader.source = "../../etc/calamares/branding/raye/pages/Disk.qml"
+        loader.source = "../../etc/calamares/branding/slate/pages/Disk.qml"
         const made = loader.item
         verify(made.scanning)
         made.waited = 239
@@ -222,7 +222,7 @@ TestCase {
         compare(Logic.passphraseShown(true, "long enough", "long", "fr"), S.t("fr", "diskPassMismatch"))
         compare(Logic.passphraseShown(false, "x", "y", "en"), "")
     }
-    // Windows asks before it deletes a partition; Raye asks before any card
+    // Windows asks before it deletes a partition; Slate asks before any card
     // that deletes or resizes something is picked
     function linuxDisk() {
         const disk = blank()
@@ -385,21 +385,21 @@ TestCase {
         const unreadable = Logic.refusedText({ mode: "keep", reason: "unreadable", name: "Windows" }, "fr")
         verify(unreadable.indexOf("Windows") >= 0 && unreadable.indexOf("%") < 0, unreadable)
     }
-    function test_keeping_is_not_red_and_the_picture_shows_raye_in_its_place() {
+    function test_keeping_is_not_red_and_the_picture_shows_slate_in_its_place() {
         const disk = mintDisk()
         const option = disk.options[1]
         verify(!Logic.deletes(option, disk))
         verify(Logic.confirm(option, disk, "en").danger)
         const picture = Logic.bars(disk, option, 0, "en")
         const kinds = picture.after.map(p => p.kind)
-        compare(kinds, ["other", "raye"])
+        compare(kinds, ["other", "slate"])
         compare(picture.after[1].bytes, option.bytes)
     }
     function test_the_last_page_says_where_the_files_are() {
         compare(Logic.keepResult("", "en"), "")
         compare(Logic.keepResult("not json", "en"), "")
         verify(Logic.keepResult('{"way":"stage","name":"Windows","ok":true}', "en").indexOf("Windows") >= 0)
-        verify(Logic.keepResult('{"way":"stage","ok":false,"left":true}', "fr").indexOf("raye_files") > 0)
+        verify(Logic.keepResult('{"way":"stage","ok":false,"left":true}', "fr").indexOf("slate_files") > 0)
         verify(Logic.keepResult('{"way":"home","ok":false}', "en").indexOf("Nothing was deleted") >= 0)
     }
 
@@ -492,7 +492,7 @@ TestCase {
     }
 
     function test_a_volume_without_a_name_agrees_in_french() {
-        // "%1 est chiffré : Raye ne peut pas le réduire" is masculine:
+        // "%1 est chiffré : Slate ne peut pas le réduire" is masculine:
         // with no name, %1 must be a masculine word ("Ce volume"), never
         // "cette partition" ("Cette partition est chiffré ... le réduire")
         for (const f of S.volumeFindings) {
@@ -565,17 +565,17 @@ TestCase {
         const windows = shrunk.after.filter(p => p.label === "Windows")
         compare(windows.length, 1)
         compare(windows[0].bytes, 60 * gib)
-        const raye = shrunk.after.filter(p => p.kind === "raye")
-        compare(raye.length, 1)
-        compare(raye[0].bytes, 40 * gib)
+        const slate = shrunk.after.filter(p => p.kind === "slate")
+        compare(slate.length, 1)
+        compare(slate[0].bytes, 40 * gib)
 
         const erased = Logic.bars(disk, { mode: "erase" }, 0, "en")
         compare(erased.after.length, 1)
-        compare(erased.after[0].kind, "raye")
+        compare(erased.after[0].kind, "slate")
 
         const replaced = Logic.bars(disk, { mode: "replace", node: "/dev/sda3", name: "Windows", bytes: 100 * gib }, 0, "en")
         verify(!replaced.after.some(p => p.label === "Windows"), "the replaced one is gone")
-        verify(replaced.after.some(p => p.kind === "raye"))
+        verify(replaced.after.some(p => p.kind === "slate"))
         compare(replaced.after.filter(p => p.kind === "other").length, 2, "its neighbours stay")
     }
 

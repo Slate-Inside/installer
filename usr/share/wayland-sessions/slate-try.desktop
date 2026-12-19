@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Try SlateOS
+Name[fr]=Essayer SlateOS
+Name[es]=Probar SlateOS
+Name[de]=SlateOS testen
+Name[pt_BR]=Experimentar o SlateOS
+Name[it]=Prova SlateOS
+Name[uk]=Спробувати SlateOS
+Comment=SlateOS from the USB stick, without installing it
+Comment[fr]=SlateOS depuis la clé USB, sans l'installer
+Comment[es]=SlateOS desde la memoria USB, sin instalarlo
+Comment[de]=SlateOS vom USB-Stick, ohne Installation
+Comment[pt_BR]=O SlateOS a partir do pen drive, sem instalar
+Comment[it]=SlateOS dalla chiavetta USB, senza installarlo
+Comment[uk]=SlateOS із USB-накопичувача, без встановлення
+Exec=/usr/libexec/slate-try-session
+DesktopNames=KDE

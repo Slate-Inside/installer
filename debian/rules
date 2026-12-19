@@ -1,6 +1,6 @@
 #!/usr/bin/make -f
 # The setup and first-run apps build with CMake. Every file then goes to
-# its binary package through debian/raye-paths (see debian/raye_paths.py).
+# its binary package through debian/slate-paths (see debian/slate_paths.py).
 
 include /usr/share/dpkg/architecture.mk
 export DEB_HOST_MULTIARCH
@@ -16,7 +16,7 @@ export PYTHONDONTWRITEBYTECODE = 1
 # fails if any debian/rules that runs dh_auto_test loses this line.
 export CTEST_NO_TESTS_ACTION = error
 # a test that would skip for a missing tool fails instead: the build has them
-export RAYE_TESTS_STRICT = 1
+export SLATE_TESTS_STRICT = 1
 
 %:
 	dh $@ --buildsystem=cmake
@@ -26,9 +26,9 @@ override_dh_auto_configure:
 		-DBUILD_TESTING=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),OFF,ON)
 
 override_dh_install:
-	python3 debian/raye_paths.py install
+	python3 debian/slate_paths.py install
 
-# raye_paths.py copies out of debian/tmp itself, so dh_missing never sees
+# slate_paths.py copies out of debian/tmp itself, so dh_missing never sees
 # those files marked as used and would stop the build on every one of them.
 # The list already fails on anything under debian/tmp it does not cover.
 override_dh_missing:

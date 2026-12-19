@@ -1,5 +1,5 @@
 import QtQuick
-import org.raye.setup
+import org.slate.setup
 
 import "words.js" as W
 
@@ -12,8 +12,8 @@ SetupFrame {
         { name: "welcome", picture: "desktop" },
         { name: "drivers", picture: "disk", route: "update/drivers" },
         { name: "updates", picture: "install", route: "update" },
-        { name: "apps", picture: "apps", app: "raye-store" },
-        { name: "account", picture: "account", route: "accounts/raye-account" },
+        { name: "apps", picture: "apps", app: "slate-store" },
+        { name: "account", picture: "account", route: "accounts/slate-account" },
         { name: "look", picture: "look", route: "personalization/themes" },
         { name: "help", picture: "done" }
     ]
@@ -52,15 +52,15 @@ SetupFrame {
             objectName: "openButton"
             visible: !!(page.current.route || page.current.app)
             text: W.t(Theme.language, page.current.app ? "openStore" : "openSettings")
-            onClicked: page.appWanted(page.current.app || "raye-settings",
+            onClicked: page.appWanted(page.current.app || "slate-settings",
                                       page.current.route ? [page.current.route] : [])
         }
 
         Repeater {
             model: page.last ? [
-                { label: "helpDiscord", url: "https://discord.gg/rayelinux" },
-                { label: "helpWebsite", url: "https://rayelinux.com" },
-                { label: "helpHandbook", url: "https://github.com/Raye-Linux/handbook" }
+                { label: "helpDiscord", url: "https://www.slateos.invalid/discord" },
+                { label: "helpWebsite", url: "https://slateos.invalid" },
+                { label: "helpHandbook", url: "https://github.com/Slate-Inside/handbook" }
             ] : []
 
             LinkButton {

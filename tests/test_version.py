@@ -17,14 +17,14 @@ import sys
 
 ROOT = pathlib.Path(__file__).parent.parent
 VERSION = (ROOT / "VERSION").read_text().strip()
-BRANDING = ROOT / "etc/calamares/branding/raye/branding.desc"
+BRANDING = ROOT / "etc/calamares/branding/slate/branding.desc"
 # a record, not a place the installer reads its name from: each entry says
 # what that upload was, so it may name the release (checked below)
 CHANGELOG = pathlib.Path("debian/changelog")
 
-PRODUCT = "Raye Linux"
+PRODUCT = "SlateOS"
 RELEASE = r"\d+(?:\.\d+)+ B[eê]ta(?: \d+)?"
-SHORT_PRODUCT = "Raye"
+SHORT_PRODUCT = "Slate"
 # directories with nothing the installer says out loud
 SKIP_DIRS = {".git", "tests", "art", "assets", "__pycache__"}
 SKIP_SUFFIXES = {".png", ".jpg", ".jpeg", ".svg", ".gz", ".pyc", ".qm"}
@@ -96,7 +96,7 @@ def test_branding_says_the_release():
 def test_nothing_else_spells_the_release_out():
     """branding.desc is the one place, so there is one place to edit."""
     number = re.escape(VERSION.split()[0])
-    spelt = re.compile(r"(?:Raye(?: Linux)?[ _-]+)?%s[ _-]+Beta" % number, re.I)
+    spelt = re.compile(r"(?:Slate(?: Linux)?[ _-]+)?%s[ _-]+Beta" % number, re.I)
     for path in sorted(ROOT.rglob("*")):
         rel = path.relative_to(ROOT)
         if (not path.is_file() or path == BRANDING or rel.name == "VERSION"
@@ -148,13 +148,13 @@ def test_mirrors_the_iso_version():
 
 
 def test_calamares_loads_this_branding():
-    """The About box only says "Raye Linux 0.5 Beta" if Calamares reads THIS file.
+    """The About box only says "SlateOS 0.5 Beta" if Calamares reads THIS file.
 
     settings.conf names a branding component, Calamares looks for a folder
     of that name under branding/, and refuses a branding.desc whose
     componentName is not the folder's name. Any of the three drifting and
     the setup falls back to Calamares' own strings: the About box, the
-    window title and the bootloader entry would all stop naming Raye, with
+    window title and the bootloader entry would all stop naming Slate, with
     nothing failing and every test above still green -- they prove the file
     says the release, never that the file is the one read.
     """

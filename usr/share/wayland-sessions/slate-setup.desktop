@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Slate Setup
+Name[fr]=Installation de Slate
+Name[es]=Instalación de Slate
+Name[de]=Slate-Setup
+Name[pt_BR]=Instalação do Slate
+Name[it]=Installazione di Slate
+Name[uk]=Встановлення Slate
+Comment=Install SlateOS on this PC
+Comment[fr]=Installer SlateOS sur ce PC
+Comment[es]=Instala SlateOS en este PC
+Comment[de]=SlateOS auf diesem PC installieren
+Comment[pt_BR]=Instalar o SlateOS neste PC
+Comment[it]=Installa SlateOS su questo PC
+Comment[uk]=Встановити SlateOS на цей ПК
+Exec=/usr/libexec/slate-setup-session
+DesktopNames=KDE

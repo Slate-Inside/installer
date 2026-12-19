@@ -19,7 +19,7 @@ What KWin really does, read in kwin 6.3.6 (apt-get source kwin, 2026-11-06):
                             by itself, which is why Setup drives it.
 
 ⚠️ And the plan's claim that KWin's keyboard cannot serve Xwayland -- which
-Calamares is, raye-setup-run sets QT_QPA_PLATFORM=xcb -- does not hold for
+Calamares is, slate-setup-run sets QT_QPA_PLATFORM=xcb -- does not hold for
 6.3.6. inputmethod.cpp carries an explicit fallback for "the application
 has no way of communicating with the input method": commitString (l.569)
 and keysymReceived (l.539) both end at seat()->notifyKeyboardKey(), real
@@ -35,7 +35,7 @@ word. A keyboard that silently loses characters in a password field is
 worse than no keyboard, which is why this file only guards the gate --
 nothing here claims the feature works.
 
-Nothing ships one today: iso/packages/raye-base names keyboard-configuration
+Nothing ships one today: iso/packages/slate-base names keyboard-configuration
 and console-setup and no on-screen keyboard, plasma-keyboard is not in
 Debian, and it is owned in the theme
 repository. So the flag must read 0 and the menu must hide the row.
@@ -45,16 +45,16 @@ import re
 import subprocess
 
 REPO = pathlib.Path(__file__).parent.parent
-RUN = REPO / "usr/libexec/raye-setup-run"
+RUN = REPO / "usr/libexec/slate-setup-run"
 RUN_TEXT = RUN.read_text()
 # without the comments: they are free to name what the script must not do
 RUN_CODE = re.sub(r"^\s*#.*$", "", RUN_TEXT, flags=re.M)
-KWINRC = (REPO / "usr/share/raye/setup/kwinrc").read_text()
-NAVIGATION = (REPO / "etc/calamares/branding/raye/calamares-navigation.qml").read_text()
+KWINRC = (REPO / "usr/share/slate/setup/kwinrc").read_text()
+NAVIGATION = (REPO / "etc/calamares/branding/slate/calamares-navigation.qml").read_text()
 
 
 def shell_function(name):
-    """One function of raye-setup-run, by name, up to the } in column 1.
+    """One function of slate-setup-run, by name, up to the } in column 1.
 
     ⚠️ Not with sed: a range from the opening line to the next } in column
     1 runs past a one-line function and swallows the next one. Pulled line
@@ -68,7 +68,7 @@ def shell_function(name):
 
 
 def ask(tmp_path, input_method=None, desktop=None):
-    """Run the real gate of raye-setup-run against a fake HOME: `1` when it
+    """Run the real gate of slate-setup-run against a fake HOME: `1` when it
     would offer the keyboard, `0` when it would not."""
     home = tmp_path / "home"
     (home / ".config").mkdir(parents=True, exist_ok=True)

@@ -39,8 +39,8 @@ private slots:
     {
         QTemporaryDir home;
         QVERIFY(home.isValid());
-        QVERIFY(writeFile(home.filePath(QStringLiteral(".config/raye/welcome-done")), "done\n"));
-        const QString keyPath = home.filePath(QStringLiteral(".local/share/raye/recovery-key"));
+        QVERIFY(writeFile(home.filePath(QStringLiteral(".config/slate/welcome-done")), "done\n"));
+        const QString keyPath = home.filePath(QStringLiteral(".local/share/slate/recovery-key"));
         QVERIFY(writeFile(keyPath, key + '\n'));
 
         QProcess process;
@@ -49,13 +49,13 @@ private slots:
         QCOMPARE(process.exitStatus(), QProcess::NormalExit);
         QCOMPARE(process.exitCode(), 42); // The test page received the key.
 
-        QVERIFY(writeFile(home.filePath(QStringLiteral(".config/raye-first-run")), "[First run]\nRecoveryKey=saved\n"));
+        QVERIFY(writeFile(home.filePath(QStringLiteral(".config/slate-first-run")), "[First run]\nRecoveryKey=saved\n"));
         start(process, home);
         QVERIFY(process.waitForFinished(10000));
         QCOMPARE(process.exitStatus(), QProcess::NormalExit);
         QCOMPARE(process.exitCode(), 0);
 
-        QVERIFY(QFile::remove(home.filePath(QStringLiteral(".config/raye-first-run"))));
+        QVERIFY(QFile::remove(home.filePath(QStringLiteral(".config/slate-first-run"))));
         QVERIFY(QFile::remove(keyPath));
         start(process, home);
         QVERIFY(process.waitForFinished(10000));
@@ -67,8 +67,8 @@ private slots:
     {
         QTemporaryDir home;
         QVERIFY(home.isValid());
-        QVERIFY(writeFile(home.filePath(QStringLiteral(".local/share/raye/recovery-key")), key + '\n'));
-        QFile copy(home.filePath(QStringLiteral("Raye recovery key.txt")));
+        QVERIFY(writeFile(home.filePath(QStringLiteral(".local/share/slate/recovery-key")), key + '\n'));
+        QFile copy(home.filePath(QStringLiteral("Slate recovery key.txt")));
 
         QProcess process;
         start(process, home, {QUrl::fromLocalFile(copy.fileName()).toString()});

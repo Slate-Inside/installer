@@ -1,0 +1,94 @@
+#!/bin/sh
+# Runs inside the new system, after the boot loader is in place.
+#
+# A person who could only start the install USB with its "Safe graphics"
+# entry (nomodeset) has a graphics card whose driver can leave the screen
+# black. The new system starts on the graphics ladder of slate-base
+# (/etc/grub.d/09_slate_graphics) one level down: amdgpu.dc=0, the older
+# display path of AMD cards, which keeps the real driver (full resolution,
+# acceleration). If that start does not reach the desktop twice, the boot
+# menu goes on to nomodeset by itself.
+#
+# A person who started the install USB with "Compatibility mode"
+# (intel_iommu=off / intremap=off, needed on Intel MacBook Pro 2016-2017 and
+# other firmware with broken DMAR tables) must keep those flags on the
+# installed system too, or the first boot freezes at "Loading initial ramdisk".
+#
+# The ladder needs GRUB to write its state on /boot (ext4 or FAT, which is
+# what Slate's installer makes). Anywhere else nomodeset is kept for good, as
+# before: a drop-in after 50-slate.cfg, then update-grub writes the menu again.
+#
+# A live session started without nomodeset or IOMMU overrides changes nothing.
+
+set -u
+root=${SLATE_ROOT:-}
+cmdline=${SLATE_CMDLINE:-/proc/cmdline}
+dropin=$root/etc/default/grub.d/90-slate-safe-graphics.cfg
+
+live=" $(cat "$cmdline" 2>/dev/null) "
+has_nomodeset=0
+has_no_iommu=0
+has_no_intremap=0
+case $live in *" nomodeset "*) has_nomodeset=1 ;; esac
+case $live in *" intel_iommu=off "*) has_no_iommu=1 ;; esac
+case $live in *" intremap=off "*) has_no_intremap=1 ;; esac
+
+if [ "$has_nomodeset" = 0 ] && [ "$has_no_iommu" = 0 ] && [ "$has_no_intremap" = 0 ]; then
+    exit 0
+fi
+
+wrote_dropin=0
+if [ "$has_no_iommu" = 1 ] || [ "$has_no_intremap" = 1 ]; then
+    mkdir -p "${dropin%/*}" || exit 1
+    {
+        echo '# Written by the installer: this computer was installed from the'
+        echo '# compatibility boot entry, so its kernel boot flags are kept here.'
+        if [ "$has_no_iommu" = 1 ]; then
+            echo 'case " $GRUB_CMDLINE_LINUX_DEFAULT " in'
+            echo '    *" intel_iommu=off "*) ;;'
+            echo '    *) GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT intel_iommu=off" ;;'
+            echo 'esac'
+        fi
+        if [ "$has_no_intremap" = 1 ]; then
+            echo 'case " $GRUB_CMDLINE_LINUX_DEFAULT " in'
+            echo '    *" intremap=off "*) ;;'
+            echo '    *) GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT intremap=off" ;;'
+            echo 'esac'
+        fi
+    } > "$dropin" || exit 1
+    chmod 644 "$dropin"
+    wrote_dropin=1
+fi
+
+if [ "$has_nomodeset" = 1 ]; then
+    fs=$(${SLATE_GRUB_PROBE:-grub-probe} --target=fs "$root/boot" 2>/dev/null || true)
+    case $fs in
+    ext2|ext3|ext4|fat)
+        ${SLATE_GRUB_EDITENV:-grub-editenv} "$root/boot/grub/grubenv" set slate_gfx_level=1 slate_gfx_fails=0 || exit 1
+        if [ "$wrote_dropin" = 1 ]; then
+            exec ${SLATE_UPDATE_GRUB:-update-grub}
+        fi
+        exit 0
+        ;;
+    esac
+
+    mkdir -p "${dropin%/*}" || exit 1
+    {
+        if [ "$wrote_dropin" = 0 ]; then
+            echo '# Written by the installer: this computer was installed from the'
+            echo '# "Safe graphics" entry of the install USB, so it starts with nomodeset'
+            echo '# too. With a working graphics driver, delete this file and run'
+            echo '# "sudo update-grub".'
+        fi
+        echo 'case " $GRUB_CMDLINE_LINUX_DEFAULT " in'
+        echo '    *" nomodeset "*) ;;'
+        echo '    *) GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT nomodeset" ;;'
+        echo 'esac'
+    } >> "$dropin" || exit 1
+    chmod 644 "$dropin"
+    wrote_dropin=1
+fi
+
+if [ "$wrote_dropin" = 1 ]; then
+    ${SLATE_UPDATE_GRUB:-update-grub}
+fi

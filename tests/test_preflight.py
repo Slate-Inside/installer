@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""raye-preflight: what it says about a disk that already holds Windows.
+"""slate-preflight: what it says about a disk that already holds Windows.
 
 Installing next to Windows means shrinking its volume, and the shrink is
 ntfsresize. Both halves of that were measured on 2026-11-06 rather than
@@ -18,7 +18,7 @@ assumed:
 
 So a volume Windows left dirty is not refused before the install. It is
 argued with in the middle of one, while the partition table is being
-rewritten. raye-preflight is the only place that can say so in time, and
+rewritten. slate-preflight is the only place that can say so in time, and
 until this file it read ONE of ntfs-3g.probe's twelve exit codes.
 
 The codes are the probe's own, from ntfs-3g.probe(8):
@@ -36,7 +36,7 @@ import subprocess
 import pytest
 
 REPO = pathlib.Path(__file__).parent.parent
-PREFLIGHT = REPO / "usr/libexec/raye-preflight"
+PREFLIGHT = REPO / "usr/libexec/slate-preflight"
 
 # one NTFS volume, the shape lsblk -rnpo PATH,FSTYPE,PARTTYPE prints
 NTFS_DISK = "/dev/sda1 vfat ebd0a0a2-b9e5-4433-87c0-68b6b72699c7\n/dev/sda3 ntfs ebd0a0a2-b9e5-4433-87c0-68b6b72699c7\n"
@@ -44,7 +44,7 @@ ESP = "c12a7328-f81f-11d2-ba4b-00a0c93ec93b"
 
 
 def run(tmp_path, table, probe=0, uid="0", esp_holds=None, no_probe=False):
-    """raye-preflight with its tools stubbed. Returns its lines."""
+    """slate-preflight with its tools stubbed. Returns its lines."""
     stub = tmp_path / "stub"
     stub.mkdir(exist_ok=True)
 
@@ -172,20 +172,20 @@ def test_the_volume_is_probed_for_WRITING(tmp_path):
 
 def test_the_findings_are_ready_before_calamares_starts():
     """The card is on the very first page, so the file has to be there
-    before Calamares is. raye-setup-run writes it, then starts Calamares --
+    before Calamares is. slate-setup-run writes it, then starts Calamares --
     in that order, and a warning that arrives after the disk page has been
     passed is no warning.
     """
-    run = (REPO / "usr/libexec/raye-setup-run").read_text()
-    written = run.index("/usr/libexec/raye-preflight >")
+    run = (REPO / "usr/libexec/slate-setup-run").read_text()
+    written = run.index("/usr/libexec/slate-preflight >")
     started = run.index("        calamares\n")
     assert written < started, "the findings are written after Calamares starts"
 
 
 def test_nothing_here_ever_forces_ntfsresize():
     """The answer to a dirty volume is to send the person back to Windows,
-    never to write over it. The one place that runs ntfsresize is rayedisk,
-    and tests/test_rayedisk_apply.py holds that it never pushes past a refusal.
+    never to write over it. The one place that runs ntfsresize is slatedisk,
+    and tests/test_slatedisk_apply.py holds that it never pushes past a refusal.
     """
     for path in sorted(REPO.glob("usr/libexec/*")) + sorted(REPO.glob("usr/bin/*")):
         # comments out: they are free to explain why the tool is not called

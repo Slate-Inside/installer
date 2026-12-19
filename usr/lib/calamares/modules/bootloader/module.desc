@@ -1,7 +1,7 @@
 # The stock bootloader module, without its requiredModules: [ "partition" ].
 # It only says that because the partition module used to set firmwareType, and
 # Calamares refuses to start when a module it names is not in the sequence.
-# rayedisk sets firmwareType now.
+# slatedisk sets firmwareType now.
 ---
 type:       "job"
 interface:  "python"

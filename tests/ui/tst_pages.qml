@@ -1,4 +1,4 @@
-// The pages of Raye Setup that say what will happen to the PC, loaded from
+// The pages of Slate Setup that say what will happen to the PC, loaded from
 // the branding folder as Calamares loads them, against fakes of Calamares and
 // of the network component (tests/ui/fakes).
 //
@@ -11,10 +11,10 @@ import QtQuick
 import QtTest
 import io.calamares.core 1.0
 import org.kde.plasma.networkmanagement as PlasmaNM
-import org.raye.setup
+import org.slate.setup
 
-import "../../etc/calamares/branding/raye/strings.js" as S
-import "../../etc/calamares/branding/raye/components/Summary.js" as Summary
+import "../../etc/calamares/branding/slate/strings.js" as S
+import "../../etc/calamares/branding/slate/components/Summary.js" as Summary
 
 Item {
     id: root
@@ -78,7 +78,7 @@ Item {
         id: zonesOfRegion
         property string region
     }
-    readonly property string pages: "../../etc/calamares/branding/raye/pages/"
+    readonly property string pages: "../../etc/calamares/branding/slate/pages/"
 
     ListModel { id: entries }
     ListModel {
@@ -94,15 +94,15 @@ Item {
 
     // The raw text of the run on 2026-11-07, encrypted, in English
     readonly property string diskEncrypted:
-        "<strong>Erase</strong> disk <strong>/dev/sda</strong> (QEMU HARDDISK) and install Raye 0.1 Beta<br/>"
+        "<strong>Erase</strong> disk <strong>/dev/sda</strong> (QEMU HARDDISK) and install Slate 0.1 Beta<br/>"
         + "Create new <strong>1024MiB</strong> partition on <strong>/dev/sda</strong> (QEMU HARDDISK) with entries EFI<br/>"
         + "Set flags on 1024MiB <strong>fat32</strong> partition to <strong>boot</strong><br/>"
-        + "Create new <strong>2048MiB</strong> partition on <strong>/dev/sda</strong> (QEMU HARDDISK) with entries raye_boot<br/>"
-        + "Create new <strong>62461MiB</strong> partition on <strong>/dev/sda</strong> (QEMU HARDDISK) with entries raye<br/>"
-        + "Install Raye on <strong>new</strong> btrfs system partition"
+        + "Create new <strong>2048MiB</strong> partition on <strong>/dev/sda</strong> (QEMU HARDDISK) with entries slate_boot<br/>"
+        + "Create new <strong>62461MiB</strong> partition on <strong>/dev/sda</strong> (QEMU HARDDISK) with entries slate<br/>"
+        + "Install Slate on <strong>new</strong> btrfs system partition"
     readonly property string diskPlain:
-        "<strong>Erase</strong> disk <strong>/dev/sda</strong> (QEMU HARDDISK) and install Raye 0.1 Beta<br/>"
-        + "Create new <strong>63485MiB</strong> partition on <strong>/dev/sda</strong> (QEMU HARDDISK) with entries raye"
+        "<strong>Erase</strong> disk <strong>/dev/sda</strong> (QEMU HARDDISK) and install Slate 0.1 Beta<br/>"
+        + "Create new <strong>63485MiB</strong> partition on <strong>/dev/sda</strong> (QEMU HARDDISK) with entries slate"
 
     // every word on screen: what a person can read
     function shown(item, out) {
@@ -161,7 +161,7 @@ Item {
             entries.clear()
             entries.append({ title: "Location", message: "The system language will be set to Canadian English (Canada)." })
             Global.values = ({ locationRegion: "America",
-                               locationZone: "Toronto", fullname: "Test Raye", hostname: "raye-test" })
+                               locationZone: "Toronto", fullname: "Test Slate", hostname: "slate-test" })
             const page = load("Ready.qml", "ready")
             page.lang = language
             page.keyboard = "English (US)"
@@ -172,7 +172,7 @@ Item {
             page.diskLabel = "QEMU HARDDISK (/dev/sda)"
             page.diskDetails = "Everything on QEMU HARDDISK (/dev/sda) is deleted."
             page.encrypted = encrypted
-            page.hostName = "raye-test"
+            page.hostName = "slate-test"
             wait(50)
             return shown(page)
         }
@@ -211,7 +211,7 @@ Item {
         // ---- bottom bar: the accessibility icon sits in the middle of its
         // square, and the square is what answers a click (2026-11-21 photo)
         function test_the_accessibility_icon_is_centered_in_its_button() {
-            const bar = Qt.createComponent("../../etc/calamares/branding/raye/calamares-navigation.qml")
+            const bar = Qt.createComponent("../../etc/calamares/branding/slate/calamares-navigation.qml")
             compare(bar.status, Component.Ready, bar.errorString())
             const nav = bar.createObject(root, { width: 1280 })
             wait(50)
@@ -328,7 +328,7 @@ Item {
         }
         function test_ready_speaks_no_jargon_until_asked() {
             const words = ready("en", true).join(" ")
-            for (const jargon of ["fat32", "MiB", "Set flags", "partition to", "btrfs", "raye_boot", "ext4", "Set timezone"])
+            for (const jargon of ["fat32", "MiB", "Set flags", "partition to", "btrfs", "slate_boot", "ext4", "Set timezone"])
                 verify(words.indexOf(jargon) < 0, "jargon on the page: " + jargon + " in " + words)
             verify(words.indexOf("QEMU HARDDISK (/dev/sda)") >= 0, "which disk? " + words)
         }
@@ -342,8 +342,8 @@ Item {
         }
         function test_ready_says_who_and_which_pc() {
             const words = ready("en", true)
-            verify(words.indexOf("Test Raye") >= 0, words)
-            verify(words.indexOf("raye-test") >= 0, words)
+            verify(words.indexOf("Test Slate") >= 0, words)
+            verify(words.indexOf("slate-test") >= 0, words)
             verify(words.indexOf("English (US)") >= 0, words)
         }
         function test_erasing_still_has_its_red_line() {
@@ -407,13 +407,13 @@ Item {
             page.offline = "1"
             verify(findObject(page, "afterLine").text.indexOf(S.t("fr", "desktopDownload")) < 0)
         }
-        function test_picking_standard_plasma_says_raye_stays() {
+        function test_picking_standard_plasma_says_slate_stays() {
             const page = desktop("fr")
             mouseClick(card(page, "standardCard"))
             compare(page.choice, "plasma-standard")
             verify(!card(page, "plasmaCard").checked)
             const line = findObject(page, "afterLine").text
-            compare(line, S.t("fr", "desktopKeepRaye"))
+            compare(line, S.t("fr", "desktopKeepSlate"))
             page.offline = "0"
             verify(findObject(page, "afterLine").text.indexOf(S.t("fr", "desktopDownload")) < 0)
             verify(shown(page).indexOf(S.t("fr", "desktopStandardLine")) >= 0)
@@ -433,7 +433,7 @@ Item {
             verify(shown(loader.item).indexOf("Hyprland") >= 0, "Hyprland picked, not on the summary")
             verify(shown(loader.item).indexOf(S.t("en", "readyDesktop")) >= 0)
         }
-        function test_done_shows_the_raye_key_code_and_waits() {
+        function test_done_shows_the_slate_key_code_and_waits() {
             // Secure Boot on: the blue screen after the restart asks for
             // this code, so the page stops its countdown and shows it
             const page = load("Done.qml", "done")

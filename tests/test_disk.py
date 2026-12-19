@@ -3,11 +3,11 @@
 the disk allows, and the settings the jobs after it depend on.
 
 Setup does not use the partition module any more: its page could not be
-drawn in Raye's frame, and its "install alongside" ran ntfsresize with
+drawn in Slate's frame, and its "install alongside" ran ntfsresize with
 --force through KPMcore (the UTF-16 literals are in libkpmcore.so.24.12.3).
-The page is pages/Disk.qml, the rules are rayedisk_core.py
-(tests/test_rayedisk_core.py), the writing is rayedisk_apply.py
-(tests/test_rayedisk_apply.py). This file holds what connects them to the
+The page is pages/Disk.qml, the rules are slatedisk_core.py
+(tests/test_slatedisk_core.py), the writing is slatedisk_apply.py
+(tests/test_slatedisk_apply.py). This file holds what connects them to the
 rest of Setup.
 
 ⚠️ The owner asked (2026-11-06) for the manual page to be KEPT. It was off
@@ -21,10 +21,10 @@ import re
 ETC = pathlib.Path(__file__).parent.parent / "etc/calamares"
 MOUNT = ETC / "modules/mount.conf"
 FSTAB = ETC / "modules/fstab.conf"
-JOB = pathlib.Path(__file__).parent.parent / "usr/lib/calamares/modules/rayedisk"
+JOB = pathlib.Path(__file__).parent.parent / "usr/lib/calamares/modules/slatedisk"
 MOUNT_TEXT = MOUNT.read_text()
 
-spec = importlib.util.spec_from_file_location("rayedisk_core", JOB / "rayedisk_core.py")
+spec = importlib.util.spec_from_file_location("slatedisk_core", JOB / "slatedisk_core.py")
 core = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(core)
 
@@ -43,9 +43,9 @@ def steps_of(part):
 
 def test_the_page_and_its_job_replace_the_partition_module():
     assert "partition" not in steps_of("show")
-    assert "notesqml@raye_disk" in steps_of("show")
+    assert "notesqml@slate_disk" in steps_of("show")
     assert "partition" not in steps_of("exec")
-    assert steps_of("exec")[0] == "rayedisk", "the disk comes before anything is mounted"
+    assert steps_of("exec")[0] == "slatedisk", "the disk comes before anything is mounted"
     assert not (ETC / "modules/partition.conf").exists(), "a settings file nothing reads"
 
 
@@ -70,17 +70,17 @@ def test_the_job_leaves_what_the_jobs_after_it_read():
 
 
 def test_the_root_is_btrfs_and_nothing_else_makes_one():
-    text = (JOB / "rayedisk_apply.py").read_text()
+    text = (JOB / "slatedisk_apply.py").read_text()
     made = re.findall(r'"mkfs\.(\w+)"', text)
     assert sorted(set(made)) == ["btrfs", "ext4", "vfat"]
     # ext4 is /boot and only /boot: it is read before anything is unlocked
     assert re.findall(r'"mkfs\.ext4".*\n.*\n', text)[0].count('"/boot"') == 1
-    assert 'self._entry(node, "/", "btrfs", "raye", True)' in text
+    assert 'self._entry(node, "/", "btrfs", "slate", True)' in text
 
 
 def test_the_encrypted_root_is_btrfs_too():
-    text = (JOB / "rayedisk_apply.py").read_text()
-    assert 'self.run(["mkfs.btrfs", "-f", "-q", "-L", "raye", inner])' in text
+    text = (JOB / "slatedisk_apply.py").read_text()
+    assert 'self.run(["mkfs.btrfs", "-f", "-q", "-L", "slate", inner])' in text
     assert '"--type", "luks2"' in text
 
 
@@ -112,7 +112,7 @@ def test_a_fresh_disk_still_gets_a_roomy_efi_partition():
 
 def test_the_first_boot_menu_gets_plain_names():
     """The bootloader module calls grub-mkconfig itself, so it never goes
-    through Raye's update-grub: without a step of its own, the very first
+    through Slate's update-grub: without a step of its own, the very first
     menu -- the one a person sees on a machine that holds another system
     -- would carry os-prober's wording. The step must come AFTER the
     bootloader, or it would rewrite a menu that does not exist yet.
@@ -121,10 +121,10 @@ def test_the_first_boot_menu_gets_plain_names():
     exec_part = text.split("- exec:", 1)[1].split("- show:", 1)[0]
     steps = [l.strip().lstrip("- ").strip()
              for l in exec_part.splitlines() if l.strip().startswith("-")]
-    assert "shellprocess@raye_grub" in steps, steps
-    assert steps.index("shellprocess@raye_grub") > steps.index("bootloader")
-    conf = (ETC / "modules/shellprocess_raye_grub.conf").read_text()
-    assert "raye-grub-titles" in conf
+    assert "shellprocess@slate_grub" in steps, steps
+    assert steps.index("shellprocess@slate_grub") > steps.index("bootloader")
+    conf = (ETC / "modules/shellprocess_slate_grub.conf").read_text()
+    assert "slate-grub-titles" in conf
     assert '"-/usr' in conf, (
         "the leading - must stay: a failed title pass cannot fail an install"
     )
@@ -132,13 +132,13 @@ def test_the_first_boot_menu_gets_plain_names():
 
 def test_other_systems_are_looked_for_at_boot():
     """Without os-prober nothing else appears in the boot menu, and the
-    machine boots straight into Raye as if the other system were gone."""
-    grub = (ETC.parent.parent / "../iso/packages/raye-base/release/grub/50-raye.cfg")
+    machine boots straight into Slate as if the other system were gone."""
+    grub = (ETC.parent.parent / "../iso/packages/slate-base/release/grub/50-slate.cfg")
     if not grub.exists():   # the iso repo is not always checked out next door
         return
     text = grub.read_text()
     assert "GRUB_DISABLE_OS_PROBER=false" in text
-    assert 'GRUB_DISTRIBUTOR="Raye Linux"' in text
+    assert 'GRUB_DISTRIBUTOR="SlateOS"' in text
 
 
 # ------------------------------------------------------- btrfs, set up right
@@ -177,10 +177,10 @@ def test_the_efi_partition_is_not_readable_by_everyone():
 def test_next_waits_for_the_disk_page():
     """QmlViewStep's isNextEnabled is always true (QmlViewStep.cpp), so nothing
     but the bar itself can hold Next back while no choice has been made."""
-    bar = (ETC / "branding/raye/calamares-navigation.qml").read_text()
+    bar = (ETC / "branding/slate/calamares-navigation.qml").read_text()
     assert 'enabled: ViewManager.nextEnabled && (bar.stepName !== "disk" || bar.diskReady)' in bar
     assert 'Requests.read("disk-ready"' in bar
-    page = (ETC / "branding/raye/pages/Disk.qml").read_text()
+    page = (ETC / "branding/slate/pages/Disk.qml").read_text()
     assert 'Requests.write("disk-ready"' in page
 
 

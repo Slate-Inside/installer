@@ -1,0 +1,65 @@
+#!/bin/sh
+# Runs inside the new system right after the bootloader step.
+#
+# On a PC started in its old BIOS mode the bootloader step has put GRUB at
+# the start of the disk with grub-install; nothing would do it again when
+# GRUB is updated, so the updates would never reach the code that starts
+# the PC. grub-pc is the package that does: it travels with the image
+# (/usr/share/slate/grub-pc, see iso/build.sh) at the version of the GRUB
+# already in it, and goes in here with the disk it serves written down,
+# so its updates put GRUB back on that disk without asking anything.
+# On a UEFI PC the copy is removed and nothing else happens.
+#
+# Nothing here can fail the install: the GRUB on the disk already starts
+# the PC.
+set -u
+efi=${SLATE_EFI_DIR:-/sys/firmware/efi}
+debs=${SLATE_GRUB_PC_DEBS:-/usr/share/slate/grub-pc}
+dev=${SLATE_DEV:-/dev}
+
+forget_copy() { rm -rf "$debs"; }
+
+if [ -d "$efi" ]; then
+    forget_copy
+    exit 0
+fi
+if dpkg-query -W -f='${Status}' grub-pc 2>/dev/null | grep -q 'ok installed'; then
+    forget_copy
+    exit 0
+fi
+pc=$(ls "$debs"/grub-pc_*.deb 2>/dev/null | head -n 1)
+lists=$(ls "$debs"/grub-gfxpayload-lists_*.deb 2>/dev/null | head -n 1)
+if [ -z "$pc" ] || [ -z "$lists" ]; then
+    echo "slate-bios-grub: no grub-pc in the image, GRUB stays as installed" >&2
+    exit 0
+fi
+
+# the disk GRUB went to: the one under /boot (or /), through LUKS and
+# btrfs subvolumes ("/dev/sda2[/@]")
+src=$(findmnt -no SOURCE /boot 2>/dev/null || findmnt -no SOURCE /)
+src=${src%%\[*}
+disk=$(lsblk -nrso NAME,TYPE "$src" 2>/dev/null | awk '$2 == "disk" { d = $1 } END { print d }')
+if [ -z "$disk" ]; then
+    echo "slate-bios-grub: cannot tell which disk $src is on, GRUB stays as installed" >&2
+    exit 0
+fi
+# a name that stays when disks are added or moved, as Ubuntu writes it
+target=/dev/$disk
+for link in "$dev"/disk/by-id/*; do
+    [ -L "$link" ] || continue
+    case ${link##*/} in *-part[0-9]*|wwn-*|nvme-eui.*) continue ;; esac
+    if [ "$(readlink -f "$link")" = "$(readlink -f "$dev/$disk")" ]; then
+        target=/dev/disk/by-id/${link##*/}
+        break
+    fi
+done
+
+printf 'grub-pc grub-pc/install_devices multiselect %s\n' "$target" | debconf-set-selections
+printf 'grub-pc grub-pc/install_devices_empty boolean false\n' | debconf-set-selections
+if DEBIAN_FRONTEND=noninteractive dpkg -i "$lists" "$pc"; then
+    forget_copy
+    echo "slate-bios-grub: grub-pc keeps GRUB up to date on $target"
+else
+    echo "slate-bios-grub: grub-pc did not go in, GRUB stays as installed" >&2
+fi
+exit 0

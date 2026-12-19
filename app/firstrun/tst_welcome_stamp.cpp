@@ -12,7 +12,7 @@ int main(int argc, char *argv[])
     if (!config.isValid() || !qputenv("XDG_CONFIG_HOME", QFile::encodeName(config.path())))
         return 1;
 
-    QFile stamp(config.filePath(QStringLiteral("raye/welcome-done")));
+    QFile stamp(config.filePath(QStringLiteral("slate/welcome-done")));
     if (FirstRun::welcomeStamp() != stamp.fileName() || stamp.exists())
         return 1;
 

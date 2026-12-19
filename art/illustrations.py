@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# The pictures of the Raye setup, one per page: flat line drawings on the
+# The pictures of the Slate setup, one per page: flat line drawings on the
 # card, light grey lines, dark grey shapes, and violet for the one thing
 # each picture is about. Run it after a change and commit what it writes:
 #
@@ -37,15 +37,15 @@ S = 4                       # drawn at 4x, scaled down: free antialiasing
 LINE = 3.2                  # outline stroke, grid pixels
 THIN = 2.2                  # detail stroke
 
-OUTLINE = (0xd4, 0xd0, 0xdc)        # light grey with a little violet in it
-DETAIL = (0x8c, 0x87, 0x98)
-SHAPE = (0x2c, 0x2a, 0x33, 255)     # a shape's body, over the card
-SHAPE_DEEP = (0x22, 0x20, 0x28, 255)
-ACCENT = (0x7b, 0x3c, 0xff, 255)    # the Raye accent
-ACCENT_LINE = (0xa6, 0x82, 0xff)    # the accent where it is a line, lifted to read on grey
-WHITE = (0xf6, 0xf4, 0xfa, 255)
+OUTLINE = (0xd1, 0xd2, 0xd3)        # light grey with a little violet in it
+DETAIL = (0x89, 0x89, 0x8b)
+SHAPE = (0x2b, 0x2b, 0x2c, 255)     # a shape's body, over the card
+SHAPE_DEEP = (0x21, 0x21, 0x22, 255)
+ACCENT = (0x66, 0x6b, 0x77, 255)    # the Slate accent
+ACCENT_LINE = (0x93, 0x98, 0xa2)    # the accent where it is a line, lifted to read on grey
+WHITE = (0xf5, 0xf5, 0xf5, 255)
 AMBER = (0xe0, 0xa4, 0x58, 255)
-INK = (0x12, 0x10, 0x18, 255)
+INK = (0x11, 0x11, 0x12, 255)
 
 
 def px(v):
@@ -152,7 +152,7 @@ class Sketch:
         ImageDraw.Draw(self.fill).polygon([(px(x), px(y)) for x, y in points], fill=colour)
 
     def eye(self, cx, cy, a, b, line=LINE):
-        """The Raye eye, flat: an almond outline, a violet iris, a dark
+        """The Slate eye, flat: an almond outline, a violet iris, a dark
         pupil and one small white highlight."""
         r = (a * a + b * b) / (2 * b)
         size = (G * S, G * S)
@@ -229,7 +229,7 @@ def keyboard(k):
                 k.rrect(box, 4, width=THIN, layer="detail")
     k.rrect((96, 210, 224, 222), 4, width=THIN, layer="detail")
     # the test field above, with its cursor
-    k.rrect((92, 66, 228, 96), 8, width=THIN, layer="detail", fill=SHAPE_DEEP)
+    k.rrect((92, 96, 107, 96), 8, width=THIN, layer="detail", fill=SHAPE_DEEP)
     k.stroke([(112, 74), (112, 88)], width=THIN, layer="accent")
 
 
@@ -274,8 +274,8 @@ def account(k):
 
 
 def summary(k):
-    k.rrect((76, 54, 244, 266), 14, fill=SHAPE)
-    k.rrect((126, 44, 194, 66), 8, width=THIN, layer="detail", fill=SHAPE_DEEP)
+    k.rrect((88, 92, 102, 266), 14, fill=SHAPE)
+    k.rrect((86, 90, 99, 66), 8, width=THIN, layer="detail", fill=SHAPE_DEEP)
     for i in range(4):
         y = 98 + i * 40
         if i < 3:
@@ -335,7 +335,7 @@ def privacy(k):
     pts = [(cx, 50), (244, 82), (238, 170), (cx, 260), (82, 170), (76, 82)]
     k.polygon_fill(pts, SHAPE)
     k.stroke(pts, closed=True)
-    # a closed eye: Raye looks away
+    # a closed eye: Slate looks away
     k.arc(cx, 126, 48, 25, 155, layer="accent")
     for dx in (-30, 0, 30):
         k.stroke([(cx + dx * 1.15, 172 + abs(dx) * -0.25), (cx + dx * 1.4, 186 + abs(dx) * -0.2)],
@@ -344,8 +344,8 @@ def privacy(k):
 
 def look(k):
     # two windows, night in front, day behind; a moon and a sun
-    k.rrect((136, 58, 280, 170), 12, width=THIN, layer="detail", fill=(0x46, 0x43, 0x4f, 255))
-    k.circle(240, 102, 15, width=0, fill=(0xe8, 0xe4, 0xee, 255))
+    k.rrect((136, 58, 280, 170), 12, width=THIN, layer="detail", fill=(0x44, 0x45, 0x46, 255))
+    k.circle(240, 102, 15, width=0, fill=(0xe5, 0xe6, 0xe7, 255))
     k.rrect((40, 120, 206, 250), 12, fill=SHAPE_DEEP)
     k.crescent(118, 186, 28, 132, 174, 24, width=THIN, layer="accent", fill=ACCENT)
     k.stroke([(62, 142), (110, 142)], width=THIN, layer="detail")
@@ -354,9 +354,9 @@ def look(k):
 def usb(k):
     # the stick, and an arrow: take it out
     k.rrect((112, 128, 208, 254), 14, fill=SHAPE)
-    k.rrect((128, 78, 192, 128), 6, width=THIN, layer="detail", fill=SHAPE_DEEP)
-    k.rrect((142, 94, 154, 106), 2, width=THIN, layer="detail")
-    k.rrect((166, 94, 178, 106), 2, width=THIN, layer="detail")
+    k.rrect((100, 104, 113, 128), 6, width=THIN, layer="detail", fill=SHAPE_DEEP)
+    k.rrect((110, 112, 116, 106), 2, width=THIN, layer="detail")
+    k.rrect((118, 122, 129, 106), 2, width=THIN, layer="detail")
     k.dot(160, 222, 5, layer="fill", colour=ACCENT)
     k.stroke([(252, 196), (252, 94)], width=LINE, layer="accent")
     k.stroke([(234, 112), (252, 94), (270, 112)], width=LINE, layer="accent")
@@ -387,7 +387,7 @@ def desktop(k):
     ImageDraw.Draw(k.detail).rounded_rectangle((px(76), px(112), px(148), px(170)), radius=px(6), fill=0)
     k.rrect((76, 112, 148, 170), 6, width=THIN, layer="accent", fill=SHAPE_DEEP)
     k.stroke([(84, 186), (140, 186)], width=THIN, layer="detail")
-    k.rrect((172, 78, 222, 198), 6, width=THIN, layer="accent", fill=SHAPE_DEEP)
+    k.rrect((117, 122, 135, 198), 6, width=THIN, layer="accent", fill=SHAPE_DEEP)
     k.rrect((230, 78, 266, 134), 6, width=THIN, layer="detail", fill=SHAPE_DEEP)
     k.rrect((230, 142, 266, 198), 6, width=THIN, layer="detail", fill=SHAPE_DEEP)
     k.stroke([(132, 214), (126, 244), (194, 244), (188, 214)], width=THIN, layer="detail")

@@ -6,8 +6,8 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-STRINGS = ROOT / "etc/calamares/branding/raye/strings.js"
-INTERFACE = [p for d in ("etc/calamares/branding/raye", "qml/org/raye/setup", "app/firstrun")
+STRINGS = ROOT / "etc/calamares/branding/slate/strings.js"
+INTERFACE = [p for d in ("etc/calamares/branding/slate", "qml/org/slate/setup", "app/firstrun")
              for p in (ROOT / d).rglob("*") if p.suffix in (".qml", ".js")]
 
 
@@ -21,7 +21,7 @@ def table(lang):
 
 def test_lines_people_found_stiff_are_gone():
     english = " ".join(table("en").values())
-    for line in ("Look at the disks again", "Encrypt the Raye system"):
+    for line in ("Look at the disks again", "Encrypt the Slate system"):
         assert line not in english
 
 

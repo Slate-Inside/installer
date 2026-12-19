@@ -1,0 +1,14 @@
+# Trying Slate from the USB stick (slate.try on the kernel line): the PC's
+# own disks open read-only, so trying changes nothing on them. USB drives
+# stay writable, to keep a file on a stick. The allow list is udisks'
+# own without rw; noload stops ext3/ext4 from replaying their journal,
+# which a plain read-only mount still does.
+IMPORT{cmdline}="slate.try"
+ENV{slate.try}!="1", GOTO="slate_try_end"
+SUBSYSTEM!="block", GOTO="slate_try_end"
+ENV{ID_BUS}=="usb", GOTO="slate_try_end"
+ENV{UDISKS_MOUNT_OPTIONS_DEFAULTS}="ro"
+ENV{UDISKS_MOUNT_OPTIONS_ALLOW}="exec,noexec,nodev,nosuid,atime,noatime,nodiratime,relatime,strictatime,lazytime,ro,sync,dirsync,noload,acl,nosymfollow"
+ENV{UDISKS_MOUNT_OPTIONS_EXT3_DEFAULTS}="errors=remount-ro,noload"
+ENV{UDISKS_MOUNT_OPTIONS_EXT4_DEFAULTS}="errors=remount-ro,noload"
+LABEL="slate_try_end"

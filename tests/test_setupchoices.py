@@ -8,7 +8,7 @@ import types
 
 import pytest
 
-MODULE = pathlib.Path(__file__).parent.parent / "usr/lib/calamares/modules/rayesetupchoices/main.py"
+MODULE = pathlib.Path(__file__).parent.parent / "usr/lib/calamares/modules/slatesetupchoices/main.py"
 
 STOCK_KEYBOARD = (
     b"# KEYBOARD CONFIGURATION FILE\n"
@@ -29,7 +29,7 @@ def sc(monkeypatch):
     fake = types.ModuleType("libcalamares")
     fake.utils = types.SimpleNamespace(debug=lambda *a: None, warning=lambda *a: None)
     monkeypatch.setitem(sys.modules, "libcalamares", fake)
-    spec = importlib.util.spec_from_file_location("rayesetupchoices", MODULE)
+    spec = importlib.util.spec_from_file_location("slatesetupchoices", MODULE)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -74,7 +74,7 @@ def test_reads_key_value_lines(sc, tmp_path):
 
 
 def test_skips_comments_blank_and_broken_lines(sc, tmp_path):
-    path = write_choices(tmp_path, "# written by raye-setup\n\n  layout = fr \nnonsense\n"
+    path = write_choices(tmp_path, "# written by slate-setup\n\n  layout = fr \nnonsense\n"
                                    'variant="oss"\n')
     assert sc.read_choices(path) == {"layout": "fr", "variant": "oss"}
 
@@ -264,7 +264,7 @@ def test_job_name_follows_the_chosen_language(sc, monkeypatch, tmp_path):
     assert sc.pretty_name() == "Setting up the keyboard and clock"
 
 
-# --- what the Setup pages left (/run/raye-setup/answer-*) ----------------
+# --- what the Setup pages left (/run/slate-setup/answer-*) ----------------
 
 def answers(sc, monkeypatch, tmp_path, **found):
     folder = tmp_path / "run"
@@ -275,8 +275,8 @@ def answers(sc, monkeypatch, tmp_path, **found):
 
 
 def test_answer_is_read_trimmed_and_missing_is_empty(sc, monkeypatch, tmp_path):
-    answers(sc, monkeypatch, tmp_path, hostname="  raye-pc \n")
-    assert sc.read_answer("hostname") == "raye-pc"
+    answers(sc, monkeypatch, tmp_path, hostname="  slate-pc \n")
+    assert sc.read_answer("hostname") == "slate-pc"
     assert sc.read_answer("privacy") == ""
 
 
@@ -329,7 +329,7 @@ def test_privacy_defaults_touch_nothing(sc, monkeypatch, tmp_path):
     answers(sc, monkeypatch, tmp_path, privacy="location=1 diagnostics=0 history=1")
     root, _ = run_job(sc, monkeypatch, tmp_path, None, {"keyboardLayout": "us"})
     config = root / "home/ana/.config"
-    for name in ("raye-settingsrc", "PlasmaUserFeedback", "kactivitymanagerd-pluginsrc", "kdeglobals"):
+    for name in ("slate-settingsrc", "PlasmaUserFeedback", "kactivitymanagerd-pluginsrc", "kdeglobals"):
         assert not (config / name).exists()
 
 
@@ -337,15 +337,15 @@ def test_privacy_choices_are_written_like_settings_does(sc, monkeypatch, tmp_pat
     answers(sc, monkeypatch, tmp_path, privacy="location=0 diagnostics=1 history=0")
     root = make_root(tmp_path)
     (root / "home/ana/.config").mkdir()
-    (root / "home/ana/.config/kdeglobals").write_text("[General]\nColorScheme=RayeNight\n")
+    (root / "home/ana/.config/kdeglobals").write_text("[General]\nColorScheme=SlateNight\n")
     root, _ = run_job(sc, monkeypatch, tmp_path, None, {"keyboardLayout": "us"}, root=root)
     config = root / "home/ana/.config"
-    assert "[Privacy]\nLocationAccess=false\n" in (config / "raye-settingsrc").read_text()
+    assert "[Privacy]\nLocationAccess=false\n" in (config / "slate-settingsrc").read_text()
     assert "[Global]\nFeedbackLevel=32\n" in (config / "PlasmaUserFeedback").read_text()
     assert ("[Plugin-org.kde.ActivityManager.Resources.Scoring]\nwhat-to-remember=2\n"
             in (config / "kactivitymanagerd-pluginsrc").read_text())
     assert (config / "kdeglobals").read_text() == (
-        "[General]\nColorScheme=RayeNight\n\n[RecentDocuments]\nUseRecent=false\n")
+        "[General]\nColorScheme=SlateNight\n\n[RecentDocuments]\nUseRecent=false\n")
 
 
 def test_ini_value_replaced_in_its_group_only(sc, tmp_path):
@@ -358,13 +358,13 @@ def test_ini_value_replaced_in_its_group_only(sc, tmp_path):
 def test_account_wish_is_left_for_after_setup(sc, monkeypatch, tmp_path):
     answers(sc, monkeypatch, tmp_path, account="signin")
     root, _ = run_job(sc, monkeypatch, tmp_path, None, {"keyboardLayout": "us"})
-    assert (root / "home/ana/.config/raye-account-setuprc").read_text() == "[Setup]\nSignIn=pending\n"
+    assert (root / "home/ana/.config/slate-account-setuprc").read_text() == "[Setup]\nSignIn=pending\n"
 
 
 def test_no_account_wish_writes_nothing(sc, monkeypatch, tmp_path):
     answers(sc, monkeypatch, tmp_path, account="later")
     root, _ = run_job(sc, monkeypatch, tmp_path, None, {"keyboardLayout": "us"})
-    assert not (root / "home/ana/.config/raye-account-setuprc").exists()
+    assert not (root / "home/ana/.config/slate-account-setuprc").exists()
 
 
 # --- language packs for languages the image does not carry ---------------
@@ -383,25 +383,25 @@ def test_image_languages_need_nothing(sc, tmp_path):
     for lang in ("en_US.UTF-8", "en_CA.UTF-8", "fr_CA.UTF-8", "fr_FR.UTF-8", "es_MX.UTF-8",
                  "de_DE.UTF-8", "pt_BR.UTF-8", "it_IT.UTF-8", "uk_UA.UTF-8"):
         assert sc.queue_language_pack(str(root), lang) is False
-    assert not (root / "etc/systemd/system/raye-language-pack.service").exists()
+    assert not (root / "etc/systemd/system/slate-language-pack.service").exists()
 
 
 def test_other_language_is_queued_for_the_first_online_boot(sc, tmp_path):
     root = make_root(tmp_path)
     assert sc.queue_language_pack(str(root), "nl_NL.UTF-8") is True
-    assert (root / "var/lib/raye/language-pack-pending").read_text() == "nl\n"
-    unit = (root / "etc/systemd/system/raye-language-pack.service").read_text()
+    assert (root / "var/lib/slate/language-pack-pending").read_text() == "nl\n"
+    unit = (root / "etc/systemd/system/slate-language-pack.service").read_text()
     assert "check-language-support -l" in unit
-    assert "ConditionPathExists=/var/lib/raye/language-pack-pending" in unit
+    assert "ConditionPathExists=/var/lib/slate/language-pack-pending" in unit
     assert "network-online.target" in unit
-    wanted = root / "etc/systemd/system/multi-user.target.wants/raye-language-pack.service"
-    assert os.readlink(wanted) == "/etc/systemd/system/raye-language-pack.service"
+    wanted = root / "etc/systemd/system/multi-user.target.wants/slate-language-pack.service"
+    assert os.readlink(wanted) == "/etc/systemd/system/slate-language-pack.service"
 
 
 def test_job_queues_the_language_from_calamares(sc, monkeypatch, tmp_path):
     root, _ = run_job(sc, monkeypatch, tmp_path, None,
                       {"keyboardLayout": "nl", "localeConf": {"LANG": "nl_NL.UTF-8"}})
-    assert (root / "var/lib/raye/language-pack-pending").read_text() == "nl\n"
+    assert (root / "var/lib/slate/language-pack-pending").read_text() == "nl\n"
 
 
 def test_unit_hands_dollars_to_the_shell_not_to_systemd(sc):
@@ -419,23 +419,23 @@ def test_bring_my_files_opens_the_page_at_first_sign_in(sc, monkeypatch, tmp_pat
     root, _ = run_job(sc, monkeypatch, tmp_path, None, NEXT_TO_WINDOWS)
     home = root / "home/ana"
     # the notification would ask again: the person already said yes
-    assert "[WindowsImport]\nOffered=true\n" in (home / ".config/raye-settingsrc").read_text()
-    entry = (home / ".config/autostart/raye-windows-files.desktop").read_text()
-    assert "Exec=/bin/sh /home/ana/.local/share/raye/windows-files\n" in entry
+    assert "[WindowsImport]\nOffered=true\n" in (home / ".config/slate-settingsrc").read_text()
+    entry = (home / ".config/autostart/slate-windows-files.desktop").read_text()
+    assert "Exec=/bin/sh /home/ana/.local/share/slate/windows-files\n" in entry
     assert "OnlyShowIn=KDE;\n" in entry and "NoDisplay=true\n" in entry
-    script = (home / ".local/share/raye/windows-files").read_text()
-    assert "raye-settings accounts/windows-files" in script
+    script = (home / ".local/share/slate/windows-files").read_text()
+    assert "slate-settings accounts/windows-files" in script
     # once: it takes itself and its autostart entry away first
-    assert script.index("rm -f") < script.index("raye-settings accounts/windows-files")
-    assert "raye-first-run" in script
+    assert script.index("rm -f") < script.index("slate-settings accounts/windows-files")
+    assert "slate-first-run" in script
 
 
 def test_later_only_keeps_the_notification_away(sc, monkeypatch, tmp_path):
     answers(sc, monkeypatch, tmp_path, windows_files="later")
     root, _ = run_job(sc, monkeypatch, tmp_path, None, NEXT_TO_WINDOWS)
     home = root / "home/ana"
-    assert "Offered=true" in (home / ".config/raye-settingsrc").read_text()
-    assert not (home / ".config/autostart/raye-windows-files.desktop").exists()
+    assert "Offered=true" in (home / ".config/slate-settingsrc").read_text()
+    assert not (home / ".config/autostart/slate-windows-files.desktop").exists()
 
 
 @pytest.mark.parametrize("found,install", [
@@ -448,7 +448,7 @@ def test_no_answer_or_no_windows_changes_nothing(sc, monkeypatch, tmp_path, foun
     root, _ = run_job(sc, monkeypatch, tmp_path, None,
                       {"keyboardLayout": "us", "partitionChoices": {"install": install}})
     home = root / "home/ana"
-    assert not (home / ".config/raye-settingsrc").exists()
+    assert not (home / ".config/slate-settingsrc").exists()
     assert not (home / ".config/autostart").exists()
 
 

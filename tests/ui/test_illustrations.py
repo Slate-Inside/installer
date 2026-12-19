@@ -13,7 +13,7 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ART = ROOT / "art" / "illustrations.py"
 PICTURES = ROOT / "assets" / "illustrations"
-THEME = ROOT / "qml" / "org" / "raye" / "setup" / "Theme.qml"
+THEME = ROOT / "qml" / "org" / "slate" / "setup" / "Theme.qml"
 
 BASE = 320          # 1x size of a picture, logical pixels
 

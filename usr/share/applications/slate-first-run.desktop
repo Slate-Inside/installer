@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome
+Name[fr]=Bienvenue
+Name[es]=Bienvenida
+Name[de]=Willkommen
+Name[pt_BR]=Boas-vindas
+Name[it]=Benvenuto
+Name[uk]=Ласкаво просимо
+Exec=/usr/bin/slate-first-run --welcome
+Icon=slate-eye
+Terminal=false
+Categories=System;

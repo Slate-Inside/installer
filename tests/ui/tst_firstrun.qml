@@ -1,17 +1,17 @@
 // The recovery key page of the welcome shown after the first sign-in
-// (raye-first-run). Run by the same runner as tst_setup.qml (tests/ui).
+// (slate-first-run). Run by the same runner as tst_setup.qml (tests/ui).
 //
 // Why this test exists. Until 2026-11-06 the first window a person saw
 // after an encrypted install was a kdialog --msgbox, written into
 // ~/.config/autostart by the installer's encryption job. It carried the
 // 48 digits that open the disk, in plain text, with one OK button: no way
-// to copy them, no way to keep them, and not a Raye window at all --
-// kdialog is a QtWidgets program and the Raye look is the QML module
-// org.raye.setup, which it cannot load. That box was the product's first
+// to copy them, no way to keep them, and not a Slate window at all --
+// kdialog is a QtWidgets program and the Slate look is the QML module
+// org.slate.setup, which it cannot load. That box was the product's first
 // impression AND the screen holding the machine's most important secret.
 //
 // So this file asks of the page what a message box can never give: the
-// Raye night behind it, the key in readable groups, a way to copy it and
+// Slate night behind it, the key in readable groups, a way to copy it and
 // a way to keep a copy, a sentence saying why it matters, and a Done that
 // waits until the person says they wrote it down.
 //
@@ -20,7 +20,7 @@
 import QtQuick
 import QtQuick.Window
 import QtTest
-import org.raye.setup
+import org.slate.setup
 
 import "../../app/firstrun/qml" as FirstRun
 import "../../app/firstrun/qml/words.js" as W
@@ -68,10 +68,10 @@ Item {
                    "app/firstrun/qml/RecoveryKeyPage.qml did not load: " + loader.source)
         }
 
-        // The heart of the defect: a Raye window, not a message box.
-        function test_it_is_a_raye_window_and_not_a_message_box() {
+        // The heart of the defect: a Slate window, not a message box.
+        function test_it_is_a_slate_window_and_not_a_message_box() {
             const background = findByName(page, "night")
-            verify(background, "the page has no Raye background behind it")
+            verify(background, "the page has no Slate background behind it")
             compare(String(background.color), String(Theme.background))
             // and the type is setup's, not whatever style the session hands out
             const title = findByName(page, "title")
@@ -207,11 +207,11 @@ Item {
             const page = findByName(window.contentItem, "welcomePage")
             const steps = ["welcome", "drivers", "updates", "apps", "account", "look", "help"]
             const launches = [
-                ["raye-settings", ["update/drivers"]],
-                ["raye-settings", ["update"]],
-                ["raye-store", []],
-                ["raye-settings", ["accounts/raye-account"]],
-                ["raye-settings", ["personalization/themes"]]
+                ["slate-settings", ["update/drivers"]],
+                ["slate-settings", ["update"]],
+                ["slate-store", []],
+                ["slate-settings", ["accounts/slate-account"]],
+                ["slate-settings", ["personalization/themes"]]
             ]
             for (let i = 0; i < steps.length; ++i) {
                 compare(page.current.name, steps[i])

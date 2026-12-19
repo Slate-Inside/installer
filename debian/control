@@ -1,7 +1,7 @@
-Source: calamares-settings-raye
+Source: calamares-settings-slate
 Section: admin
 Priority: optional
-Maintainer: techoraye <190692880+techoraye@users.noreply.github.com>
+Maintainer: SlateOS Team <bonjour@slateos.invalid>
 Build-Depends: debhelper-compat (= 13),
                cmake,
                python3:any,
@@ -17,56 +17,56 @@ Build-Depends: debhelper-compat (= 13),
                e2fsprogs <!nocheck>
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
-Vcs-Git: https://github.com/Raye-Linux/installer.git
+Vcs-Git: https://github.com/Slate-Inside/installer.git
 
-Package: calamares-settings-raye
+Package: calamares-settings-slate
 Architecture: any
 # The setup app takes over every dialog box, and then kdialog goes. It
-# stays only while raye-install and raye-live-welcome still call it: the
-# test in debian/test_raye_paths.py fails the day the last caller goes and
-# this line is still here. raye-theme stands in for raye-style until the
+# stays only while slate-install and slate-live-welcome still call it: the
+# test in debian/test_slate_paths.py fails the day the last caller goes and
+# this line is still here. slate-theme stands in for slate-style until the
 # theme ships it.
-Depends: calamares (>= 3.3.14), qml6-module-org-raye-setup (= ${binary:Version}),
-         raye-style | raye-theme, qml6-module-qtquick, qml6-module-qtquick-shapes,
+Depends: calamares (>= 3.3.14), qml6-module-org-slate-setup (= ${binary:Version}),
+         slate-style | slate-theme, qml6-module-qtquick, qml6-module-qtquick-shapes,
          qml6-module-qtquick-effects, kwin-wayland, systemd, kdialog,
          plasma-workspace, plasma-nm, network-manager, plasma-keyboard, orca, x11-xserver-utils, efibootmgr, squashfs-tools,
          cryptsetup, keyutils, btrfs-progs, rsync, sudo, ntfs-3g,
          fdisk, dosfstools, e2fsprogs, os-prober,
          ${shlibs:Depends}, ${misc:Depends}
-Description: Raye Linux installer
- The setup that starts from the Raye Linux USB stick, one question per
+Description: SlateOS installer
+ The setup that starts from the SlateOS USB stick, one question per
  page: language, country or region, keyboard, network, disk, device name,
- account, privacy, then the install itself, in the Raye look. Also the
+ account, privacy, then the install itself, in the Slate look. Also the
  session that boots straight into setup with no desktop behind it, and the
  small scripts the installer runs.
  .
  Live image only: the installer removes it from the new system.
 
-Package: qml6-module-org-raye-setup
+Package: qml6-module-org-slate-setup
 Section: libs
 Architecture: any
 Multi-Arch: same
-Depends: raye-style | raye-theme, qml6-module-qtquick, qml6-module-qtquick-controls,
+Depends: slate-style | slate-theme, qml6-module-qtquick, qml6-module-qtquick-controls,
          qml6-module-qtquick-layouts, qml6-module-qtquick-shapes,
          qml6-module-qtquick-effects, ${misc:Depends}
-Description: Raye Linux setup look (QML module)
+Description: SlateOS setup look (QML module)
  Buttons, fields, choice cards, progress ring and the illustrations
- shared by the Raye installer and the welcome shown after the first
+ shared by the Slate installer and the welcome shown after the first
  sign-in.
 
-Package: raye-first-run
+Package: slate-first-run
 Architecture: any
 # The QML modules the app imports are listed one by one: its window is
 # built into the binary, so a missing one shows up only as an app that
 # starts and exits at the first sign-in of a new machine.
-# debian/test_raye_paths.py reads app/firstrun/qml and fails when an
+# debian/test_slate_paths.py reads app/firstrun/qml and fails when an
 # import has no package here. qrencode and accountsservice belong to the
 # pages still to come (the key's QR code, the account picture).
-Depends: qml6-module-org-raye-setup (= ${binary:Version}),
+Depends: qml6-module-org-slate-setup (= ${binary:Version}),
          qml6-module-qtquick, qml6-module-qtquick-window, qml6-module-qtquick-dialogs,
          qrencode, accountsservice,
          ${shlibs:Depends}, ${misc:Depends}
-Description: Raye Linux welcome after the first sign-in
+Description: SlateOS welcome after the first sign-in
  Shown once per person after the first sign-in: save the disk recovery
  key, privacy choices, dark or light look and the account picture. After
- an upgrade to a new Raye version it shows what is new.
+ an upgrade to a new Slate version it shows what is new.

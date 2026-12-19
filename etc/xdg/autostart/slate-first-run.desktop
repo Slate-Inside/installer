@@ -1,0 +1,15 @@
+[Desktop Entry]
+# slate-first-run checks the user’s slate/welcome-done flag before opening.
+Type=Application
+Name=Slate welcome
+Name[fr]=Bienvenue dans Slate
+Name[es]=Bienvenida a Slate
+Name[de]=Willkommen bei Slate
+Name[pt_BR]=Boas-vindas ao Slate
+Name[it]=Benvenuto in Slate
+Name[uk]=Ласкаво просимо до Slate
+Exec=/usr/bin/slate-first-run
+Icon=slate-eye
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

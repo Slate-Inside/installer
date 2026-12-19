@@ -16,12 +16,12 @@ inline QString configPath()
 
 inline QString recoveryStamp()
 {
-    return configPath() + QStringLiteral("/raye-first-run");
+    return configPath() + QStringLiteral("/slate-first-run");
 }
 
 inline QString welcomeStamp()
 {
-    return configPath() + QStringLiteral("/raye/welcome-done");
+    return configPath() + QStringLiteral("/slate/welcome-done");
 }
 
 inline bool writeStamp(const QString &path, const QByteArray &contents)

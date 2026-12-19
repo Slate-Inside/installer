@@ -6,9 +6,9 @@
 import QtQuick
 import QtTest
 import io.calamares.core 1.0
-import org.raye.setup
+import org.slate.setup
 
-import "../../etc/calamares/branding/raye/strings.js" as S
+import "../../etc/calamares/branding/slate/strings.js" as S
 
 Item {
     id: root
@@ -47,7 +47,7 @@ Item {
             config.loginNameStatus = ""
             loader.source = ""
             ViewManager.currentStepIndex = S.steps.indexOf("user")
-            loader.source = "../../etc/calamares/branding/raye/pages/User.qml"
+            loader.source = "../../etc/calamares/branding/slate/pages/User.qml"
             tryVerify(() => loader.status === Loader.Ready, 5000, "the page did not load")
             loader.item.lang = lang
             loader.item.shown(false)
@@ -96,8 +96,8 @@ Item {
         function test_typing_the_name_moves_nothing(data) {
             const page = load(data.lang)
             const before = where(page)
-            type(field(page, "fullName"), "Test Raye")
-            verify(config.loginName === "testraye", "the fake made no account name")
+            type(field(page, "fullName"), "Test Slate")
+            verify(config.loginName === "testslate", "the fake made no account name")
             same(before, where(page), "after the name was typed")
         }
         function test_a_bad_account_name_moves_nothing() {

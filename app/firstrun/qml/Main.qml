@@ -2,7 +2,7 @@
 import QtQuick
 import QtQuick.Window
 import QtQuick.Dialogs
-import org.raye.setup
+import org.slate.setup
 
 import "words.js" as W
 

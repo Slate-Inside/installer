@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// raye-first-run: the welcome after the first sign-in, including the
+// slate-first-run: the welcome after the first sign-in, including the
 // disk recovery key on an encrypted install.
 //
 // Why this program exists at all. The installer's encryption job
-// (usr/lib/calamares/modules/rayeencryption/main.py) shows the key itself
-// ONLY when /usr/bin/raye-first-run is missing from the new system, and
+// (usr/lib/calamares/modules/slateencryption/main.py) shows the key itself
+// ONLY when /usr/bin/slate-first-run is missing from the new system, and
 // what it shows is a kdialog --msgbox: a QtWidgets message box, carrying
-// the 48 digits in plain text, with one OK button and none of the Raye
-// look, because kdialog cannot load org.raye.setup. That box had been the
-// first window of every encrypted Raye install since the job was written,
+// the 48 digits in plain text, with one OK button and none of the Slate
+// look, because kdialog cannot load org.slate.setup. That box had been the
+// first window of every encrypted Slate install since the job was written,
 // for the simple reason that this binary did not exist. Shipping it is
 // what turns that branch off -- leave_notice() already looks for this
 // path.
@@ -33,10 +33,10 @@
 namespace {
 
 // Where the installer leaves the key, and where Settings' security page
-// is meant to read it (rayeencryption/main.py: KEY_FILE).
+// is meant to read it (slateencryption/main.py: KEY_FILE).
 QString keyPath()
 {
-    return QDir::homePath() + QStringLiteral("/.local/share/raye/recovery-key");
+    return QDir::homePath() + QStringLiteral("/.local/share/slate/recovery-key");
 }
 
 class Keeper : public QObject
@@ -64,7 +64,7 @@ public:
 
     Q_INVOKABLE QString suggestedName() const
     {
-        return QStringLiteral("Raye recovery key.txt");
+        return QStringLiteral("Slate recovery key.txt");
     }
 
     // A copy the person keeps. 0600 like the key file itself: a copy of a
@@ -104,8 +104,8 @@ public:
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    QGuiApplication::setApplicationName(QStringLiteral("raye-first-run"));
-    QGuiApplication::setDesktopFileName(QStringLiteral("raye-first-run"));
+    QGuiApplication::setApplicationName(QStringLiteral("slate-first-run"));
+    QGuiApplication::setDesktopFileName(QStringLiteral("slate-first-run"));
 
     const bool manual = app.arguments().contains(QStringLiteral("--welcome"));
     Keeper keeper;
@@ -118,7 +118,7 @@ int main(int argc, char *argv[])
         {QStringLiteral("keeper"), QVariant::fromValue(&keeper)},
         {QStringLiteral("recoveryKey"), key},
     });
-    engine.load(QUrl(QStringLiteral("qrc:/raye/firstrun/Main.qml")));
+    engine.load(QUrl(QStringLiteral("qrc:/slate/firstrun/Main.qml")));
     if (engine.rootObjects().isEmpty())
         return 1;
     return QGuiApplication::exec();

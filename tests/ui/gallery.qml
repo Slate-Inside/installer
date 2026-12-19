@@ -1,4 +1,4 @@
-// Everything org.raye.setup has, on one screen, to look at:
+// Everything org.slate.setup has, on one screen, to look at:
 //
 //   tests/ui/run-gallery.sh [--fr] [--page controls|pictures|frame|edge] [--reduced]
 //
@@ -8,8 +8,8 @@ import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Layouts
 import QtQuick.Window
-import org.raye.ui as Ui
-import org.raye.setup
+import org.slate.ui as Ui
+import org.slate.setup
 
 Window {
     id: win
@@ -26,7 +26,7 @@ Window {
     height: Screen.height > 0 ? Screen.height : 800
     visible: true
     color: Theme.backgroundTop
-    title: "org.raye.setup"
+    title: "org.slate.setup"
 
     Component.onCompleted: {
         Theme.language = fr ? "fr" : "en"
@@ -38,30 +38,30 @@ Window {
         buttons: "Boutons", fields: "Champs", choices: "Choix", lists: "Listes", busy: "Patience",
         next: "Suivant", back: "Retour", install: "Installer", disabled: "Désactivé", change: "Modifier",
         name: "Nom complet", password: "Mot de passe", wrong: "Ce nom est déjà pris", saved: "J'ai enregistré ma clé de récupération",
-        english: "English", french: "Français", canada: "Canada", installRaye: "Installer Raye",
-        installLine: "Raye remplace ou côtoie ce qui est sur ce PC", tryRaye: "Essayer Raye d'abord",
-        tryLine: "Rien ne change sur cet ordinateur", erase: "Effacer le disque et installer Raye",
+        english: "English", french: "Français", canada: "Canada", installSlate: "Installer Slate",
+        installLine: "Slate remplace ou côtoie ce qui est sur ce PC", trySlate: "Essayer Slate d'abord",
+        tryLine: "Rien ne change sur cet ordinateur", erase: "Effacer le disque et installer Slate",
         eraseLine: "Tout ce qui est sur le disque 1 sera effacé", along: "Installer à côté de Windows",
         alongLine: "Vous choisissez au démarrage",
         layouts: ["Français (Canada)", "Anglais (États-Unis)", "Français (France)", "Anglais (Canada, multilingue)"],
         recommended: "Recommandé", keyboardTitle: "Est-ce la bonne disposition de clavier ?",
         keyboardLine: "Essayez-la ici. Vous pourrez en ajouter une autre plus tard.", tryHere: "Tapez ici pour essayer votre clavier",
         showAll: "Afficher toutes les dispositions", steps: "Étapes", countdown: "Redémarrage", pictures: "Images",
-        networkTitle: "Connectons-vous à un réseau", networkLine: "Raye règle l'heure tout seul une fois connecté."
+        networkTitle: "Connectons-vous à un réseau", networkLine: "Slate règle l'heure tout seul une fois connecté."
     }) : ({
         buttons: "Buttons", fields: "Fields", choices: "Choices", lists: "Lists", busy: "Busy",
         next: "Next", back: "Back", install: "Install", disabled: "Disabled", change: "Change",
         name: "Full name", password: "Password", wrong: "That name is already taken", saved: "I saved my recovery key",
-        english: "English", french: "Français", canada: "Canada", installRaye: "Install Raye",
-        installLine: "Raye replaces or sits next to what is on this PC", tryRaye: "Try Raye first",
-        tryLine: "Nothing changes on this computer", erase: "Erase the disk and install Raye",
+        english: "English", french: "Français", canada: "Canada", installSlate: "Install Slate",
+        installLine: "Slate replaces or sits next to what is on this PC", trySlate: "Try Slate first",
+        tryLine: "Nothing changes on this computer", erase: "Erase the disk and install Slate",
         eraseLine: "Everything on Disk 1 will be erased", along: "Install next to Windows",
         alongLine: "You pick one each time the PC starts",
         layouts: ["French (Canada)", "English (US)", "French (France)", "English (Canada, multilingual)"],
         recommended: "Recommended", keyboardTitle: "Is this the right keyboard layout?",
         keyboardLine: "Try it here. You can add another one later.", tryHere: "Type here to try your keyboard",
         showAll: "Show all layouts", steps: "Steps", countdown: "Restarting", pictures: "Pictures",
-        networkTitle: "Let's connect you to a network", networkLine: "Raye sets the clock by itself once you're online."
+        networkTitle: "Let's connect you to a network", networkLine: "Slate sets the clock by itself once you're online."
     })
 
     component Heading: Text {
@@ -97,7 +97,7 @@ Window {
                 Layout.preferredWidth: 1
                 spacing: 12
 
-                Text { text: "org.raye.setup"; font: Theme.display; color: Theme.textPrimary }
+                Text { text: "org.slate.setup"; font: Theme.display; color: Theme.textPrimary }
 
                 Heading { text: win.words.buttons }
                 RowLayout {
@@ -116,7 +116,7 @@ Window {
 
                 Heading { text: win.words.fields }
                 TextField { Layout.fillWidth: true; placeholderText: win.words.name }
-                TextField { Layout.fillWidth: true; text: "Raye"; error: true; errorText: win.words.wrong }
+                TextField { Layout.fillWidth: true; text: "Slate"; error: true; errorText: win.words.wrong }
                 Text { text: win.words.wrong; font: Theme.caption; color: Theme.error }
                 PasswordField { id: pw; Layout.fillWidth: true; placeholderText: win.words.password; text: "night-sky-42" }
                 PasswordField { Layout.fillWidth: true; placeholderText: win.words.password; text: "night-sky-42"; revealed: true }
@@ -157,14 +157,14 @@ Window {
                     accent: true
                     illustration: "install"
                     illustrationSize: 72
-                    title: win.words.installRaye
+                    title: win.words.installSlate
                     description: win.words.installLine
                 }
                 ChoiceCard {
                     Layout.fillWidth: true
                     illustration: "choose"
                     illustrationSize: 72
-                    title: win.words.tryRaye
+                    title: win.words.trySlate
                     description: win.words.tryLine
                 }
                 QQC.ButtonGroup { id: disk }

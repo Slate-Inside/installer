@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""raye-safe-graphics: an install started with "Safe graphics" keeps it.
+"""slate-safe-graphics: an install started with "Safe graphics" keeps it.
 
 Reported on an AMD RX 550: the install USB starts only with its "Safe
 graphics" entry (nomodeset), the install goes through, and the installed
@@ -13,10 +13,10 @@ import pathlib
 import subprocess
 
 REPO = pathlib.Path(__file__).parent.parent
-SCRIPT = REPO / "usr/libexec/raye-safe-graphics"
+SCRIPT = REPO / "usr/libexec/slate-safe-graphics"
 ETC = REPO / "etc/calamares"
 
-DROPIN = "etc/default/grub.d/90-raye-safe-graphics.cfg"
+DROPIN = "etc/default/grub.d/90-slate-safe-graphics.cfg"
 LIVE_SAFE = ("BOOT_IMAGE=/casper/vmlinuz boot=casper noprompt nomodeset "
              "quiet splash ---")
 LIVE_NORMAL = "BOOT_IMAGE=/casper/vmlinuz boot=casper noprompt quiet splash ---"
@@ -35,15 +35,15 @@ def run(tmp_path, cmdline, grub_exit=0, fs="btrfs"):
     editenv = tmp_path / "grub-editenv"
     editenv.write_text(f'#!/bin/sh\necho "$@" > "{tmp_path}/grubenv-args"\n')
     editenv.chmod(0o755)
-    env = dict(os.environ, RAYE_ROOT=str(root), RAYE_CMDLINE=str(tmp_path / "cmdline"),
-               RAYE_UPDATE_GRUB=str(stub), RAYE_GRUB_PROBE=str(probe), RAYE_GRUB_EDITENV=str(editenv))
+    env = dict(os.environ, SLATE_ROOT=str(root), SLATE_CMDLINE=str(tmp_path / "cmdline"),
+               SLATE_UPDATE_GRUB=str(stub), SLATE_GRUB_PROBE=str(probe), SLATE_GRUB_EDITENV=str(editenv))
     r = subprocess.run(["sh", str(SCRIPT)], env=env, capture_output=True, text=True)
     runs = tmp_path / "runs"
     return r, root, len(runs.read_text().splitlines()) if runs.exists() else 0
 
 
 def cmdline_after(root, before):
-    """GRUB_CMDLINE_LINUX_DEFAULT once 50-raye.cfg (here: before) and the
+    """GRUB_CMDLINE_LINUX_DEFAULT once 50-slate.cfg (here: before) and the
     drop-in are sourced, in that order, as grub-mkconfig does."""
     out = subprocess.run(
         ["sh", "-c", 'GRUB_CMDLINE_LINUX_DEFAULT="$1"; . "$2"; '
@@ -71,7 +71,7 @@ def test_normal_live_session_changes_nothing(tmp_path):
 
 def test_only_the_whole_word_counts(tmp_path):
     # nomodeset is a kernel word; something that merely contains it is not
-    r, root, runs = run(tmp_path, "quiet splash raye.nomodeset_hint=1")
+    r, root, runs = run(tmp_path, "quiet splash slate.nomodeset_hint=1")
     assert not (root / DROPIN).exists() and runs == 0
 
 
@@ -80,10 +80,10 @@ def test_nomodeset_only_once(tmp_path):
     assert cmdline_after(root, "quiet nomodeset splash").count("nomodeset") == 1
 
 
-def test_dropin_sorts_after_the_raye_command_line(tmp_path):
-    # 50-raye.cfg (raye-base) sets GRUB_CMDLINE_LINUX_DEFAULT outright; a
+def test_dropin_sorts_after_the_slate_command_line(tmp_path):
+    # 50-slate.cfg (slate-base) sets GRUB_CMDLINE_LINUX_DEFAULT outright; a
     # drop-in read before it would be overwritten
-    assert pathlib.PurePath(DROPIN).name > "50-raye.cfg"
+    assert pathlib.PurePath(DROPIN).name > "50-slate.cfg"
 
 
 def test_failed_update_grub_is_reported(tmp_path):
@@ -98,26 +98,26 @@ def test_runs_after_the_boot_loader_and_cannot_fail_the_install():
     exec_part = text.split("- exec:", 1)[1].split("- show:", 1)[0]
     steps = [l.strip().lstrip("- ").strip()
              for l in exec_part.splitlines() if l.strip().startswith("-")]
-    assert "shellprocess@raye_safe_graphics" in steps, steps
+    assert "shellprocess@slate_safe_graphics" in steps, steps
     # after bootloader, which writes grub.cfg; before packages, which
     # removes the installer (and this script) from the new system
-    assert steps.index("shellprocess@raye_safe_graphics") > steps.index("bootloader")
-    assert steps.index("shellprocess@raye_safe_graphics") < steps.index("packages")
-    assert "config: shellprocess_raye_safe_graphics.conf" in text
-    conf = (ETC / "modules/shellprocess_raye_safe_graphics.conf").read_text()
-    assert '"-/usr/libexec/raye-safe-graphics"' in conf
+    assert steps.index("shellprocess@slate_safe_graphics") > steps.index("bootloader")
+    assert steps.index("shellprocess@slate_safe_graphics") < steps.index("packages")
+    assert "config: shellprocess_slate_safe_graphics.conf" in text
+    conf = (ETC / "modules/shellprocess_slate_safe_graphics.conf").read_text()
+    assert '"-/usr/libexec/slate-safe-graphics"' in conf
     # in the new system: /proc/cmdline there is still the live session's
     assert "dontChroot: false" in conf
 
 
 def test_shipped_and_executable():
-    paths = (REPO / "debian/raye-paths").read_text().split()
-    assert "usr/libexec/raye-safe-graphics" in paths
+    paths = (REPO / "debian/slate-paths").read_text().split()
+    assert "usr/libexec/slate-safe-graphics" in paths
     assert os.access(SCRIPT, os.X_OK)
 
 
 def test_a_plain_boot_partition_starts_on_the_graphics_ladder(tmp_path):
-    # Raye's own install: /boot is ext4, so GRUB can step down by itself.
+    # Slate's own install: /boot is ext4, so GRUB can step down by itself.
     # No nomodeset for good (800x600, no acceleration): the next start tries
     # amdgpu.dc=0, the real driver on the older AMD display path.
     r, root, runs = run(tmp_path, LIVE_SAFE, fs="ext4")
@@ -125,7 +125,7 @@ def test_a_plain_boot_partition_starts_on_the_graphics_ladder(tmp_path):
     assert not (root / DROPIN).exists()
     assert runs == 0
     assert (tmp_path / "grubenv-args").read_text().split() == [
-        str(root / "boot/grub/grubenv"), "set", "raye_gfx_level=1", "raye_gfx_fails=0"]
+        str(root / "boot/grub/grubenv"), "set", "slate_gfx_level=1", "slate_gfx_fails=0"]
 
 
 def test_a_normal_start_never_touches_the_ladder(tmp_path):
@@ -148,5 +148,5 @@ def test_compatibility_mode_keeps_iommu_and_intremap_flags(tmp_path):
     assert "intel_iommu=off" in after
     assert "intremap=off" in after
     assert (tmp_path / "grubenv-args").read_text().split() == [
-        str(root / "boot/grub/grubenv"), "set", "raye_gfx_level=1", "raye_gfx_fails=0"]
+        str(root / "boot/grub/grubenv"), "set", "slate_gfx_level=1", "slate_gfx_fails=0"]
 

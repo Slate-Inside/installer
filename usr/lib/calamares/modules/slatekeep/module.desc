@@ -1,0 +1,5 @@
+---
+type:       "job"
+name:       "slatekeep"
+interface:  "python"
+script:     "main.py"

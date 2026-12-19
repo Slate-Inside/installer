@@ -1,0 +1,73 @@
+# Which binary package ships each file of the installer.
+#
+#   package   source   [destination]
+#
+# The source is a file or a folder, relative to the top of the repo, or
+# under debian/tmp for what the CMake build installs. The destination is
+# the source path (without debian/tmp/) unless given. "?" in front of the
+# source: the part that brings it is not written yet, so the build skips
+# it while it is missing (SLATE_PATHS_STRICT=1 makes that an error). The
+# day the part lands, the "?" goes: on a path that is there it does
+# nothing but hide its disappearance later.
+#
+# Every file under etc/, usr/, qml/, assets/illustrations/ and data/, and
+# everything the CMake build installs, must be listed here, or the build
+# stops. debian/slate_paths.py reads this file.
+
+# Live image only. The installer removes this package from the new system.
+calamares-settings-slate  etc/calamares
+calamares-settings-slate  etc/xdg/plasma-nm
+calamares-settings-slate  ?etc/xdg/kscreenlockerrc
+calamares-settings-slate  ?etc/xdg/powerdevilrc
+calamares-settings-slate  usr/bin/slate-install
+calamares-settings-slate  ?debian/tmp/usr/bin/slate-setup
+calamares-settings-slate  usr/libexec/slate-preflight
+calamares-settings-slate  usr/libexec/slate-cpu-check
+calamares-settings-slate  usr/libexec/slate-disks
+calamares-settings-slate  usr/libexec/slate-install-logs
+calamares-settings-slate  usr/libexec/slate-setup-kernel
+calamares-settings-slate  usr/libexec/slate-efi-entry
+calamares-settings-slate  usr/libexec/slate-bios-grub
+calamares-settings-slate  usr/libexec/slate-safe-graphics
+calamares-settings-slate  usr/libexec/fixconkeys-part1
+calamares-settings-slate  usr/libexec/fixconkeys-part2
+calamares-settings-slate  usr/libexec/slate-setup-session
+calamares-settings-slate  usr/libexec/slate-setup-run
+calamares-settings-slate  usr/libexec/slate-setup-private
+calamares-settings-slate  usr/libexec/slate-try-session
+calamares-settings-slate  ?usr/libexec/slate-calamares
+calamares-settings-slate  ?usr/libexec/slate-restart
+calamares-settings-slate  usr/lib/calamares/modules/slateencryption
+calamares-settings-slate  usr/lib/calamares/modules/slatedisk
+calamares-settings-slate  usr/lib/calamares/modules/slatekeep
+calamares-settings-slate  usr/lib/calamares/modules/bootloader
+calamares-settings-slate  usr/lib/calamares/modules/slatesetupchoices
+calamares-settings-slate  usr/lib/calamares/modules/slatedesktop
+calamares-settings-slate  ?usr/lib/calamares/modules/slatelanguage
+calamares-settings-slate  ?usr/lib/systemd/system/slate-live-remove-usb.service
+calamares-settings-slate  ?usr/lib/tmpfiles.d/slate-setup.conf
+calamares-settings-slate  usr/share/applications/slate-install.desktop
+# Replaces the one from calamares-data (diverted in preinst).
+calamares-settings-slate  ?usr/share/applications/calamares.desktop
+calamares-settings-slate  usr/share/wayland-sessions/slate-setup.desktop
+calamares-settings-slate  usr/share/wayland-sessions/slate-try.desktop
+# Trying Slate: the PC's disks open read-only, and no updates into memory.
+calamares-settings-slate  usr/lib/udev/rules.d/90-slate-try.rules
+calamares-settings-slate  usr/lib/systemd/system/slate-update.service.d/slate-live.conf
+calamares-settings-slate  usr/share/initramfs-tools/scripts/casper-bottom/16slate_setup
+# Stands in for casper's 13swap: the stick never turns on the PC's swap.
+calamares-settings-slate  etc/initramfs-tools/scripts/casper-bottom/13swap
+calamares-settings-slate  usr/share/slate/setup
+
+# Shared look of the setup and first-run apps, pure QML.
+qml6-module-org-slate-setup  qml/org/slate/setup  usr/lib/${DEB_HOST_MULTIARCH}/qt6/qml/org/slate/setup
+# Inside the module folder, so the QML reaches them with a relative URL
+# and the package stays the same on every architecture.
+qml6-module-org-slate-setup  assets/illustrations  usr/lib/${DEB_HOST_MULTIARCH}/qt6/qml/org/slate/setup/illustrations
+
+# Installed system: welcome after the first sign-in, "What's new" after
+# an upgrade.
+slate-first-run  debian/tmp/usr/bin/slate-first-run
+slate-first-run  etc/xdg/autostart/slate-first-run.desktop
+slate-first-run  usr/share/applications/slate-first-run.desktop
+slate-first-run  ?data/whatsnew  usr/share/slate/first-run/whatsnew

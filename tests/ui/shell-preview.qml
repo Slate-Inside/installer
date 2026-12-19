@@ -1,4 +1,4 @@
-// A whole Raye Setup screen in a window: the top bar, one page and the
+// A whole Slate Setup screen in a window: the top bar, one page and the
 // bottom bar, the way Calamares stacks them, against the fakes of
 // page-preview.qml. For looking at the setup, not for testing it:
 //   tests/ui/run-shell-preview.sh <Page.qml> <step> <scenario> [LANG]
@@ -19,7 +19,7 @@ Window {
         Loader {
             id: top
             width: parent.width
-            source: "../../etc/calamares/branding/raye/calamares-sidebar.qml"
+            source: "../../etc/calamares/branding/slate/calamares-sidebar.qml"
         }
         Item {
             id: middle
@@ -29,7 +29,7 @@ Window {
         Loader {
             id: bottom
             width: parent.width
-            source: "../../etc/calamares/branding/raye/calamares-navigation.qml"
+            source: "../../etc/calamares/branding/slate/calamares-navigation.qml"
         }
     }
     Component.onCompleted: {
@@ -77,7 +77,7 @@ Window {
             if (encrypt && scenario !== "plain")
                 encrypt.checked = true
             const typed = { password: "correct horse", passwordAgain: scenario === "mismatch" ? "correct hose" : "correct horse",
-                            fullName: "Test Raye" }
+                            fullName: "Test Slate" }
             for (const name in typed) {
                 const field = win.find(page, name)
                 if (field)

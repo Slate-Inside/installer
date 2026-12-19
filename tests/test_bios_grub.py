@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""raye-bios-grub: on a PC started in BIOS mode, grub-pc goes in with the
+"""slate-bios-grub: on a PC started in BIOS mode, grub-pc goes in with the
 disk it serves, so GRUB updates reach the start of that disk.
 
 Without it the bootloader step's grub-install is the only one the PC ever
@@ -15,7 +15,7 @@ import subprocess
 import yaml
 
 REPO = pathlib.Path(__file__).parent.parent
-SCRIPT = REPO / "usr/libexec/raye-bios-grub"
+SCRIPT = REPO / "usr/libexec/slate-bios-grub"
 ETC = REPO / "etc/calamares"
 
 
@@ -50,8 +50,8 @@ def run(tmp_path, efi=False, installed=False, debs=True, source="/dev/sda2[/@]",
     stub(bin_dir, "dpkg-query", f'[ -n "{status}" ] && echo "{status}" || exit 1\n')
     stub(bin_dir, "dpkg", f'echo "dpkg $*" >> "{log}"\nexit {dpkg_exit}\n')
     stub(bin_dir, "debconf-set-selections", f'cat >> "{log}"\n')
-    env = dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", RAYE_EFI_DIR=str(efi_dir),
-               RAYE_GRUB_PC_DEBS=str(copy), RAYE_DEV=str(dev))
+    env = dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", SLATE_EFI_DIR=str(efi_dir),
+               SLATE_GRUB_PC_DEBS=str(copy), SLATE_DEV=str(dev))
     r = subprocess.run(["sh", str(SCRIPT)], env=env, capture_output=True, text=True)
     return r, (log.read_text() if log.exists() else ""), copy
 
@@ -110,16 +110,16 @@ def test_unknown_disk_changes_nothing(tmp_path):
 def test_the_step_runs_after_the_bootloader_and_before_the_menu_titles():
     settings = yaml.safe_load((ETC / "settings.conf").read_text())
     steps = [s for block in settings["sequence"] for s in block.get("exec", [])]
-    assert steps.index("shellprocess@raye_bios") > steps.index("bootloader")
+    assert steps.index("shellprocess@slate_bios") > steps.index("bootloader")
     # grub-pc's postinst writes the menu; the titles pass comes after it
-    assert steps.index("shellprocess@raye_bios") < steps.index("shellprocess@raye_grub")
+    assert steps.index("shellprocess@slate_bios") < steps.index("shellprocess@slate_grub")
     inst = {i["id"]: i for i in settings["instances"]}
-    assert inst["raye_bios"]["config"] == "shellprocess_raye_bios.conf"
-    conf = yaml.safe_load((ETC / "modules/shellprocess_raye_bios.conf").read_text())
+    assert inst["slate_bios"]["config"] == "shellprocess_slate_bios.conf"
+    conf = yaml.safe_load((ETC / "modules/shellprocess_slate_bios.conf").read_text())
     assert conf["dontChroot"] is False
     # "-": the GRUB the bootloader step wrote already starts the PC
-    assert conf["script"] == ["-/usr/libexec/raye-bios-grub"]
+    assert conf["script"] == ["-/usr/libexec/slate-bios-grub"]
 
 
 def test_shipped_with_setup():
-    assert "calamares-settings-raye  usr/libexec/raye-bios-grub\n" in (REPO / "debian/raye-paths").read_text()
+    assert "calamares-settings-slate  usr/libexec/slate-bios-grub\n" in (REPO / "debian/slate-paths").read_text()

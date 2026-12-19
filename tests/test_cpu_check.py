@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""raye-cpu-check: whether this PC's processor runs Raye, from /proc/cpuinfo."""
+"""slate-cpu-check: whether this PC's processor runs Slate, from /proc/cpuinfo."""
 import pathlib
 import subprocess
 
 import pytest
 
 REPO = pathlib.Path(__file__).parent.parent
-CHECK = REPO / "usr/libexec/raye-cpu-check"
+CHECK = REPO / "usr/libexec/slate-cpu-check"
 
 BASE = "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 syscall nx lm"
 # qemu -cpu core2duo: 64-bit, SSSE3, but no SSE4 and no POPCNT
@@ -79,9 +79,9 @@ def test_reads_proc_by_default():
 
 
 def test_setup_leaves_the_answer_for_the_pages():
-    run = (REPO / "usr/libexec/raye-setup-run").read_text()
-    assert '/usr/libexec/raye-cpu-check > "$dir/cpu"' in run
+    run = (REPO / "usr/libexec/slate-setup-run").read_text()
+    assert '/usr/libexec/slate-cpu-check > "$dir/cpu"' in run
     # read by the pages, so no root needed and it happens before Calamares
-    line = next(line for line in run.splitlines() if "raye-cpu-check" in line)
+    line = next(line for line in run.splitlines() if "slate-cpu-check" in line)
     assert "sudo" not in line
-    assert run.index("raye-cpu-check") < run.index("while :; do")
+    assert run.index("slate-cpu-check") < run.index("while :; do")

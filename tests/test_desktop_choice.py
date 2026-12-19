@@ -9,9 +9,9 @@ import subprocess
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RUN_TEXT = (ROOT / "usr/libexec/raye-setup-run").read_text()
-BRANDING = ROOT / "etc/calamares/branding/raye"
-HELPER = ROOT / "usr/libexec/raye-setup-private"
+RUN_TEXT = (ROOT / "usr/libexec/slate-setup-run").read_text()
+BRANDING = ROOT / "etc/calamares/branding/slate"
+HELPER = ROOT / "usr/libexec/slate-setup-private"
 
 
 def shell_function(name):
@@ -24,13 +24,13 @@ def shell_function(name):
 def offline(pool):
     script = shell_function("hyprland_offline") + "hyprland_offline && echo 1 || echo 0\n"
     done = subprocess.run(["bash", "-c", script], capture_output=True, text=True,
-                          env={"PATH": "/usr/bin:/bin", "RAYE_DESKTOP_POOL": str(pool)})
+                          env={"PATH": "/usr/bin:/bin", "SLATE_DESKTOP_POOL": str(pool)})
     assert done.returncode == 0, done.stderr
     return done.stdout.strip()
 
 
 def test_flag_says_offline_when_the_stick_carries_hyprland(tmp_path):
-    (tmp_path / "Packages").write_text("Package: hyprland\n\nPackage: raye-hyprland\nVersion: 1\n")
+    (tmp_path / "Packages").write_text("Package: hyprland\n\nPackage: slate-hyprland\nVersion: 1\n")
     assert offline(tmp_path) == "1"
 
 
@@ -39,7 +39,7 @@ def test_flag_says_online_without_the_pool(tmp_path):
 
 
 def test_flag_wants_the_package_itself_not_a_lookalike(tmp_path):
-    (tmp_path / "Packages").write_text("Package: raye-hyprland-extras\n")
+    (tmp_path / "Packages").write_text("Package: slate-hyprland-extras\n")
     assert offline(tmp_path) == "0"
 
 
@@ -49,9 +49,9 @@ def test_flag_is_written_for_the_pages():
 
 
 def test_flag_and_job_look_in_the_same_place():
-    conf = (ROOT / "etc/calamares/modules/rayedesktop.conf").read_text()
+    conf = (ROOT / "etc/calamares/modules/slatedesktop.conf").read_text()
     pool = re.search(r"^pool: (\S+)$", conf, re.M).group(1)
-    assert f"RAYE_DESKTOP_POOL:-{pool}" in shell_function("hyprland_offline")
+    assert f"SLATE_DESKTOP_POOL:-{pool}" in shell_function("hyprland_offline")
 
 
 @pytest.mark.skipif(os.geteuid() != 0, reason="the helper hands its folder to root: it only runs as root")
@@ -69,7 +69,7 @@ def test_last_page_reads_the_desktop_result():
 
 
 def test_the_job_and_its_settings_are_shipped():
-    paths = (ROOT / "debian/raye-paths").read_text()
-    assert re.search(r"^calamares-settings-raye  usr/lib/calamares/modules/rayedesktop$", paths, re.M)
+    paths = (ROOT / "debian/slate-paths").read_text()
+    assert re.search(r"^calamares-settings-slate  usr/lib/calamares/modules/slatedesktop$", paths, re.M)
     # etc/calamares as a whole ships the module's .conf
-    assert re.search(r"^calamares-settings-raye  etc/calamares$", paths, re.M)
+    assert re.search(r"^calamares-settings-slate  etc/calamares$", paths, re.M)

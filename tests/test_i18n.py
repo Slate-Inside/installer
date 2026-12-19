@@ -1,20 +1,20 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Every string Raye Setup shows a person must exist in French.
+"""Every string Slate Setup shows a person must exist in French.
 
-Setup is the text someone reads BEFORE they have Raye. A word missing
+Setup is the text someone reads BEFORE they have Slate. A word missing
 here is the first word of the system, so this file is stricter about the
 sweep being real than about any single string.
 
 Adapted from store/tests/test_i18n.py. The shape of the two defects is
 that file's; the mechanism is not, and the difference matters:
 
-  raye-store   gettext. po/fr/raye-store.po, i18n() in the source.
+  slate-store   gettext. po/fr/slate-store.po, i18n() in the source.
   installer    NO gettext at all, and no .po anywhere in the tree.
                Four catalogues of its own, measured 2026-11-06:
                  strings.js            143 keys, words.en / words.fr, read
                                        through S.t(lang, key)
-                 rayeencryption        TEXT = {"en": {...}, "fr": {...}}, 6
-                 rayesetupchoices      NAME = {"en": ..., "fr": ...}, 1
+                 slateencryption        TEXT = {"en": {...}, "fr": {...}}, 6
+                 slatesetupchoices      NAME = {"en": ..., "fr": ...}, 1
                  two .desktop files    Name/Comment/GenericName + [fr], 5
                155 visible strings, 155 French, 0 missing.
 
@@ -35,13 +35,13 @@ THE TWO DEFECTS, because neither catches the other.
       slot that renders text is the evidence, so the filter is narrow and
       position is what convicts.
 
-THE FRONTIER -- WHOSE WORDS ARE THESE. Setup is Calamares wearing Raye's
+THE FRONTIER -- WHOSE WORDS ARE THESE. Setup is Calamares wearing Slate's
 branding, and Calamares ships its own catalogues (calamares.mo,
-calamares-python.mo). This file covers ONLY what Raye adds. Asking it to
+calamares-python.mo). This file covers ONLY what Slate adds. Asking it to
 cover Calamares' strings would make it demand the translation of a third
 party's project, and it would be switched off the week after.
 
-  Raye's, and in here:     strings.js, the two Python job catalogues, the
+  Slate's, and in here:     strings.js, the two Python job catalogues, the
                            .desktop files.
   Calamares', and NOT:     ViewManager.backLabel / .nextLabel (reached
                            through calamares-navigation.qml's calamares()),
@@ -50,9 +50,9 @@ party's project, and it would be switched off the week after.
                            (partition, unpackfs, bootloader...).
 
   The frontier is not a convention this file invented -- the code draws
-  it, at calamares-navigation.qml:40. `rayeWords` is true for fr and en
+  it, at calamares-navigation.qml:40. `slateWords` is true for fr and en
   only; when it is false the bar stops calling t() and calls
-  calamares(ViewManager.nextLabel) instead. Raye's words on one side of
+  calamares(ViewManager.nextLabel) instead. Slate's words on one side of
   that boolean, Calamares' on the other.
 
   🚨 And the frontier only holds while Calamares actually loads this
@@ -76,7 +76,7 @@ WHAT THIS TEST CANNOT SEE, said plainly rather than left to be assumed:
     Qt's QLocale::nativeLanguageName for the language and country lists,
     and the time-zone names.
   * app/setup and app/firstrun, which do not exist yet. CMakeLists.txt
-    lists them in RAYE_PARTS and skips them; INTERFACE_DIRS already
+    lists them in SLATE_PARTS and skips them; INTERFACE_DIRS already
     names them, so they are swept the day they land.
   * A string marked, translated, and then shown in the wrong place.
 
@@ -96,18 +96,18 @@ import unittest
 
 # --------------------------------------------------------------- CONFIG
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BRANDING = ROOT / "etc/calamares/branding/raye"
+BRANDING = ROOT / "etc/calamares/branding/slate"
 STRINGS_JS = BRANDING / "strings.js"
-# Every folder holding Raye's own interface. app/* is not written yet.
-INTERFACE_DIRS = ("etc/calamares/branding/raye", "qml/org/raye/setup",
+# Every folder holding Slate's own interface. app/* is not written yet.
+INTERFACE_DIRS = ("etc/calamares/branding/slate", "qml/org/slate/setup",
                   "app/setup", "app/firstrun")
 # The Python job modules that carry their own en/fr tables.
-JOB_MODULES = ("usr/lib/calamares/modules/rayeencryption/main.py",
-               "usr/lib/calamares/modules/rayekeep/main.py",
-               "usr/lib/calamares/modules/rayesetupchoices/main.py")
-DESKTOP_FILES = ("usr/share/wayland-sessions/raye-setup.desktop",
-                 "usr/share/wayland-sessions/raye-try.desktop",
-                 "usr/share/applications/raye-install.desktop")
+JOB_MODULES = ("usr/lib/calamares/modules/slateencryption/main.py",
+               "usr/lib/calamares/modules/slatekeep/main.py",
+               "usr/lib/calamares/modules/slatesetupchoices/main.py")
+DESKTOP_FILES = ("usr/share/wayland-sessions/slate-setup.desktop",
+                 "usr/share/wayland-sessions/slate-try.desktop",
+                 "usr/share/applications/slate-install.desktop")
 # .desktop keys a person reads, so each needs a [fr].
 DESKTOP_KEYS = ("Name", "Comment", "GenericName")
 
@@ -124,16 +124,16 @@ VISIBLE_SLOTS = ("text", "title", "description", "detail", "errorText",
 # The ONE visible literal in Setup that is deliberately English, with
 # the reason, because an unexplained allowance becomes a hole.
 #
-# Language.qml shows it under `visible: !page.rayeWords`, and
-# rayeWords is `lang === "fr" || code === "en"`. So it appears only when
+# Language.qml shows it under `visible: !page.slateWords`, and
+# slateWords is `lang === "fr" || code === "en"`. So it appears only when
 # the chosen language is neither French nor English -- the case where
-# Raye has no words at all and English is the whole of what it can
+# Slate has no words at all and English is the whole of what it can
 # offer. Putting it in strings.js would add a French line that can never
-# render: when lang is fr, rayeWords is true and the notice is hidden.
+# render: when lang is fr, slateWords is true and the notice is hidden.
 ENGLISH_ON_PURPOSE = {"Some of Setup is shown in English."}
 
 # THE FOUR REFUSALS THAT PREVENT A LOST WINDOWS.
-# raye-preflight finds a Windows that cannot be shrunk and Setup refuses,
+# slate-preflight finds a Windows that cannot be shrunk and Setup refuses,
 # naming the fix. A remedy that loses a step in one language sends
 # somebody to force a resize on a dirty volume. Each entry is the exact
 # step that must survive translation, in both languages.
@@ -164,13 +164,13 @@ NTFS_REMEDIES = {
     },
 }
 
-# Raye is a system: masculine in French. Setup says "Raye est installé",
-# "Raye n'est pas encore installé", "Raye n'a pas pu être installé".
+# Slate is a system: masculine in French. Setup says "Slate est installé",
+# "Slate n'est pas encore installé", "Slate n'a pas pu être installé".
 # The Store's statuses are feminine because they agree with
 # "application" -- that agreement must not be carried over here.
 FEMININE_SLIPS = (
-    (r"Raye[^.]{0,80}\belle\b", "Raye is masculine in French (Raye est installé)"),
-    (r"\bRaye [^.]{0,40}install[eé]e\b", "Raye is masculine: installé, not installée"),
+    (r"Slate[^.]{0,80}\belle\b", "Slate is masculine in French (Slate est installé)"),
+    (r"\bSlate [^.]{0,40}install[eé]e\b", "Slate is masculine: installé, not installée"),
 )
 
 
@@ -256,7 +256,7 @@ def unmarked_literals():
 def job_table(path):
     r"""The en/fr table of a job module, lang -> {key: text}.
 
-    Read with ast, not a regex. The notice of rayeencryption holds
+    Read with ast, not a regex. The notice of slateencryption holds
     {unlocked} and {key} as format placeholders, so a non-greedy
     `\{(.*?)\}` ends at the first of those and reads one key out of six
     -- a reader that finds a subset and says nothing.
@@ -371,7 +371,7 @@ class VisibleAndNeverMarked(unittest.TestCase):
         """An allowance must stay tied to the reason it was granted.
 
         The notice is English because it only ever shows in a language
-        Raye has no words for. If it stops being bound to rayeWords, the
+        Slate has no words for. If it stops being bound to slateWords, the
         reason is gone and the allowance has to be re-argued.
         """
         src = (BRANDING / "pages/Language.qml").read_text(encoding="utf-8")
@@ -379,12 +379,12 @@ class VisibleAndNeverMarked(unittest.TestCase):
             self.assertIn(text, src,
                           f"{text!r} is allowed to stay English but is no longer "
                           "in Language.qml: drop it from ENGLISH_ON_PURPOSE")
-        notice = re.search(r"visible:\s*!\w+\.rayeWords\s*\n\s*text:\s*\"([^\"]+)\"", src)
+        notice = re.search(r"visible:\s*!\w+\.slateWords\s*\n\s*text:\s*\"([^\"]+)\"", src)
         self.assertTrue(
             notice,
-            "the English notice is no longer shown under !rayeWords. That "
+            "the English notice is no longer shown under !slateWords. That "
             "boolean was the whole reason it may stay English -- it shows only "
-            "to a language Raye has no words for. Re-argue it or translate it.")
+            "to a language Slate has no words for. Re-argue it or translate it.")
         self.assertIn(notice.group(1), ENGLISH_ON_PURPOSE)
 
 
@@ -436,9 +436,9 @@ class WindowsRefusals(unittest.TestCase):
 
 
 class FrenchAgreement(unittest.TestCase):
-    """Raye is a system: masculine. The Store's statuses are not a model."""
+    """Slate is a system: masculine. The Store's statuses are not a model."""
 
-    def test_raye_is_masculine_throughout(self):
+    def test_slate_is_masculine_throughout(self):
         slips = []
         for key, text in sorted(language_block("fr").items()):
             for pattern, why in FEMININE_SLIPS:
@@ -449,10 +449,10 @@ class FrenchAgreement(unittest.TestCase):
     def test_the_masculine_form_is_the_one_in_use(self):
         """Prove the rule from the catalogue, not from this file's opinion."""
         fr = language_block("fr")
-        masculine = [k for k, v in fr.items() if re.search(r"Raye[^.]{0,30}installé\b", v)]
+        masculine = [k for k, v in fr.items() if re.search(r"Slate[^.]{0,30}installé\b", v)]
         self.assertGreaterEqual(
             len(masculine), 2,
-            "no French string says 'Raye ... installé' any more: the agreement "
+            "no French string says 'Slate ... installé' any more: the agreement "
             f"this class enforces is no longer evidenced. found: {masculine}")
 
 

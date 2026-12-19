@@ -1,4 +1,4 @@
-// One page of Raye Setup in a window, against the fakes tst_pages.qml uses:
+// One page of Slate Setup in a window, against the fakes tst_pages.qml uses:
 //   tests/ui/run-page-preview.sh <Page.qml> <step> <scenario> [LANG]
 // Scenarios: cable, wifi, offline, encrypted, plain; for Disk.qml linux,
 // linux-ask (the "Delete ...?" box), linux-shrink, bios, windows-files
@@ -11,7 +11,7 @@ import QtQuick.Window
 import io.calamares.core 1.0
 import org.kde.plasma.networkmanagement as PlasmaNM
 
-import "../../etc/calamares/branding/raye/strings.js" as S
+import "../../etc/calamares/branding/slate/strings.js" as S
 
 Window {
     id: win
@@ -44,16 +44,16 @@ Window {
     }
 
     readonly property string encrypted:
-        "<strong>Erase</strong> disk <strong>/dev/sda</strong> (QEMU HARDDISK) and install Raye 0.1 Beta<br/>"
+        "<strong>Erase</strong> disk <strong>/dev/sda</strong> (QEMU HARDDISK) and install Slate 0.1 Beta<br/>"
         + "Creating new <strong>GPT</strong> partition table on <strong>/dev/sda</strong> (QEMU HARDDISK)...<br/>"
         + "Create new <strong>1024MiB</strong> partition on <strong>/dev/sda</strong> (QEMU HARDDISK) with entries EFI<br/>"
         + "Set flags on 1024MiB <strong>fat32</strong> partition to <strong>boot</strong><br/>"
-        + "Create new <strong>2048MiB</strong> partition on <strong>/dev/sda</strong> (QEMU HARDDISK) with entries raye_boot<br/>"
-        + "Create new <strong>62461MiB</strong> partition on <strong>/dev/sda</strong> (QEMU HARDDISK) with entries raye<br/>"
-        + "Install Raye on <strong>new</strong> btrfs system partition"
+        + "Create new <strong>2048MiB</strong> partition on <strong>/dev/sda</strong> (QEMU HARDDISK) with entries slate_boot<br/>"
+        + "Create new <strong>62461MiB</strong> partition on <strong>/dev/sda</strong> (QEMU HARDDISK) with entries slate<br/>"
+        + "Install Slate on <strong>new</strong> btrfs system partition"
     readonly property string plain:
-        "<strong>Erase</strong> disk <strong>/dev/sda</strong> (QEMU HARDDISK) and install Raye 0.1 Beta<br/>"
-        + "Create new <strong>63485MiB</strong> partition on <strong>/dev/sda</strong> (QEMU HARDDISK) with entries raye"
+        "<strong>Erase</strong> disk <strong>/dev/sda</strong> (QEMU HARDDISK) and install Slate 0.1 Beta<br/>"
+        + "Create new <strong>63485MiB</strong> partition on <strong>/dev/sda</strong> (QEMU HARDDISK) with entries slate"
 
     Loader {
         id: loader
@@ -182,8 +182,8 @@ Window {
         }
         entries.append({ title: "Partitions", message: scenario === "plain" ? plain : encrypted })
         Global.values = ({ partitionChoices: { install: "erase" }, locationRegion: "America",
-                           locationZone: "Toronto", fullname: "Test Raye", hostname: "raye-test" })
+                           locationZone: "Toronto", fullname: "Test Slate", hostname: "slate-test" })
         ViewManager.currentStepIndex = S.steps.indexOf(step)
-        loader.source = "../../etc/calamares/branding/raye/pages/" + file
+        loader.source = "../../etc/calamares/branding/slate/pages/" + file
     }
 }

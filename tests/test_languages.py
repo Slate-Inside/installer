@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Raye Setup in Spanish, German, Brazilian Portuguese and Italian.
+"""Slate Setup in Spanish, German, Brazilian Portuguese and Italian.
 
 The language page offers six languages; each one is offered only because
-everything Raye adds to Setup is written in it: the words of strings.js,
+everything Slate adds to Setup is written in it: the words of strings.js,
 the welcome after the first sign-in, the module's own words, the names
 the Python jobs show while the disk is written, and the .desktop entries.
 Each table has every English key, the same %1/{name} placeholders, and no
@@ -16,7 +16,7 @@ import re
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BRANDING = ROOT / "etc/calamares/branding/raye"
+BRANDING = ROOT / "etc/calamares/branding/slate"
 STRINGS = (BRANDING / "strings.js").read_text(encoding="utf-8")
 NEW = ["es", "de", "pt_BR", "it", "uk"]
 ALL = ["en", "fr"] + NEW
@@ -86,10 +86,10 @@ def test_portuguese_reads_brazilian_and_others_read_english():
     assert 'languages[i].split("_")[0]' in body and 'return "en"' in body
 
 
-@pytest.mark.parametrize("module,name", [("rayedisk/main.py", "TEXT"), ("rayeencryption/main.py", "TEXT"),
-                                         ("rayekeep/main.py", "TEXT"), ("rayesetupchoices/main.py", "NAMES"),
-                                         ("rayedisk/rayedisk_extras.py", "WORDS"),
-                                         ("rayedisk/rayedisk_keep.py", "FOLDERS")])
+@pytest.mark.parametrize("module,name", [("slatedisk/main.py", "TEXT"), ("slateencryption/main.py", "TEXT"),
+                                         ("slatekeep/main.py", "TEXT"), ("slatesetupchoices/main.py", "NAMES"),
+                                         ("slatedisk/slatedisk_extras.py", "WORDS"),
+                                         ("slatedisk/slatedisk_keep.py", "FOLDERS")])
 def test_job_words(module, name):
     tree = ast.parse((ROOT / "usr/lib/calamares/modules" / module).read_text(encoding="utf-8"))
     table = {}
@@ -113,7 +113,7 @@ def test_job_words(module, name):
 
 
 def test_desktop_job_names():
-    tree = ast.parse((ROOT / "usr/lib/calamares/modules/rayedesktop/main.py").read_text(encoding="utf-8"))
+    tree = ast.parse((ROOT / "usr/lib/calamares/modules/slatedesktop/main.py").read_text(encoding="utf-8"))
     names = next(ast.literal_eval(n.value) for n in tree.body
                  if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "NAMES")
     for choice in names.values():
@@ -122,7 +122,7 @@ def test_desktop_job_names():
 
 
 def test_image_carries_the_language_support():
-    tree = ast.parse((ROOT / "usr/lib/calamares/modules/rayesetupchoices/main.py").read_text(encoding="utf-8"))
+    tree = ast.parse((ROOT / "usr/lib/calamares/modules/slatesetupchoices/main.py").read_text(encoding="utf-8"))
     langs = next(ast.literal_eval(n.value) for n in tree.body
                  if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "IMAGE_LANGUAGES")
     assert set(langs) >= {"en", "fr", "es", "de", "pt", "it", "uk"}

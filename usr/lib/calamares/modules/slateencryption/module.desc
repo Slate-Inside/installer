@@ -1,0 +1,5 @@
+---
+type:       "job"
+name:       "slateencryption"
+interface:  "python"
+script:     "main.py"

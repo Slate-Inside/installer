@@ -1,5 +1,0 @@
----
-type:       "job"
-name:       "rayedisk"
-interface:  "python"
-script:     "main.py"

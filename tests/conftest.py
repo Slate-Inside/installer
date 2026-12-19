@@ -6,8 +6,8 @@ import pytest
 
 GIB = 2**30
 # the disk images are sparse: only the blocks a test really writes count
-MIN_FREE_BYTES = int(os.environ.get("RAYE_TEST_MIN_FREE_GB", "3")) * GIB
-MAX_WRITTEN_BYTES = int(os.environ.get("RAYE_TEST_MAX_WRITTEN_GB", "1")) * GIB
+MIN_FREE_BYTES = int(os.environ.get("SLATE_TEST_MIN_FREE_GB", "3")) * GIB
+MAX_WRITTEN_BYTES = int(os.environ.get("SLATE_TEST_MAX_WRITTEN_GB", "1")) * GIB
 
 
 def written_bytes(folder):
@@ -34,4 +34,4 @@ def disk_room(tmp_path):
 @pytest.fixture(autouse=True)
 def look_dir_of_the_test(tmp_path, monkeypatch):
     # the probe mounts other systems' volumes under root's folder in /run
-    monkeypatch.setenv("RAYE_LOOK_DIR", str(tmp_path / "look"))
+    monkeypatch.setenv("SLATE_LOOK_DIR", str(tmp_path / "look"))

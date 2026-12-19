@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: calamares-settings-raye
-Source: https://github.com/Raye-Linux/installer
+Upstream-Name: calamares-settings-slate
+Source: https://github.com/Slate-Inside/installer
 
 Files: *
 Copyright: 2026 techoraye
@@ -19,7 +19,7 @@ Copyright: 2014 Rohan Garg
 License: GPL-3+
 Comment: Started from calamares-settings-ubuntu and adapted.
 
-Files: etc/calamares/branding/raye/*.png assets/*
+Files: etc/calamares/branding/slate/*.png assets/*
 Copyright: 2026 techoraye
 License: CC-BY-SA-4.0
  The full text is at https://creativecommons.org/licenses/by-sa/4.0/legalcode

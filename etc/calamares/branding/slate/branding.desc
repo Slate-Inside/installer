@@ -1,0 +1,35 @@
+---
+componentName: slate
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: fullscreen
+windowPlacement: center
+# the stages along the top, Back and Next along the bottom, the page in
+# between draws its own card (branding/slate/components/SlateFrame.qml)
+sidebar: qml,top
+navigation: qml,bottom
+
+strings:
+    productName:         SlateOS
+    shortProductName:    Slate
+    version:             2.0
+    shortVersion:        2.0
+    versionedName:       SlateOS 2.0
+    shortVersionedName:  Slate 2.0
+    bootloaderEntryName: SlateOS
+    productUrl:          https://github.com/Slate-Inside
+    supportUrl:          https://github.com/Slate-Inside/handbook
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "icon.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+slideshowAPI:            2
+
+style:
+   SidebarBackground:        "#0c0c0c"
+   SidebarText:              "#edeeef"
+   SidebarTextCurrent:       "#0c0c0c"
+   SidebarBackgroundCurrent: "#9ea2ac"

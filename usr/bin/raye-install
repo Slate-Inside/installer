@@ -1,6 +1,0 @@
-#!/bin/sh
-# Starts Raye Setup from a desktop: the "Try Raye Linux" session of the USB
-# stick, or the desktop the setup session falls back to when Setup would not
-# start there. The same Setup as the stick's own session, run once, and
-# quitting it comes back here.
-exec /usr/libexec/raye-setup-run --desktop

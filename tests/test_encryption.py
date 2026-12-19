@@ -10,13 +10,13 @@ import types
 
 import pytest
 
-MODULE = pathlib.Path(__file__).parent.parent / "usr/lib/calamares/modules/rayeencryption/main.py"
+MODULE = pathlib.Path(__file__).parent.parent / "usr/lib/calamares/modules/slateencryption/main.py"
 
 
 @pytest.fixture
 def enc(monkeypatch):
     monkeypatch.setitem(sys.modules, "libcalamares", types.ModuleType("libcalamares"))
-    spec = importlib.util.spec_from_file_location("rayeencryption", MODULE)
+    spec = importlib.util.spec_from_file_location("slateencryption", MODULE)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -167,8 +167,8 @@ ENTRIES = (
     b"luks-swap             UUID=99999999-1111-2222-3333-444455556666 none \n"
     b"\tluks-odd\tUUID=x\tnone\tluks,discard\n"
 )
-NEW_HEADER = (b"# Encrypted disks Raye opens at startup (see crypttab(5)).\n"
-              b"# Written by the Raye installer.\n")
+NEW_HEADER = (b"# Encrypted disks Slate opens at startup (see crypttab(5)).\n"
+              b"# Written by the Slate installer.\n")
 
 
 def write_crypttab(tmp_path, data):
@@ -260,17 +260,17 @@ KEY = "123456-234567-345678-456789-567890-678901-789012-890123"
 def test_recovery_key_kept_where_first_run_reads_it(enc, tmp_path, chowns):
     home = make_home(tmp_path)
     enc.save_recovery_key(str(tmp_path), "ana", KEY)
-    path = home / ".local/share/raye/recovery-key"
+    path = home / ".local/share/slate/recovery-key"
     assert path.read_text() == KEY + "\n"
     assert path.stat().st_mode & 0o777 == 0o600
-    assert (home / ".local/share/raye").stat().st_mode & 0o777 == 0o700
-    for part in (".local", ".local/share", ".local/share/raye", ".local/share/raye/recovery-key"):
+    assert (home / ".local/share/slate").stat().st_mode & 0o777 == 0o700
+    for part in (".local", ".local/share", ".local/share/slate", ".local/share/slate/recovery-key"):
         assert chowns[str(home / part)] == (1000, 1000)
 
 
 def with_first_run(root):
     (root / "usr/bin").mkdir(parents=True)
-    (root / "usr/bin/raye-first-run").write_text("")
+    (root / "usr/bin/slate-first-run").write_text("")
 
 
 def test_no_key_text_file_and_no_popup_with_the_first_run_welcome(enc, tmp_path, chowns):
@@ -278,25 +278,25 @@ def test_no_key_text_file_and_no_popup_with_the_first_run_welcome(enc, tmp_path,
     with_first_run(tmp_path)
     enc.save_recovery_key(str(tmp_path), "ana", KEY)
     assert enc.leave_notice(str(tmp_path), "ana", KEY, True, "en") is None
-    assert not (home / "Raye recovery key.txt").exists()
+    assert not (home / "Slate recovery key.txt").exists()
     assert not (home / ".config").exists()
 
 
 def test_without_the_first_run_welcome_the_key_is_shown_once(enc, tmp_path, chowns):
     home = make_home(tmp_path)
     path = enc.leave_notice(str(tmp_path), "ana", KEY, False, "en")
-    notice = home / ".config/autostart/raye-recovery-key.desktop"
+    notice = home / ".config/autostart/slate-recovery-key.desktop"
     assert path == str(notice)
     assert notice.read_text().startswith("[Desktop Entry]\nType=Application\n")
     assert notice.stat().st_mode & 0o777 == 0o600
     # the message and the key are in the script the entry runs
-    text = (home / ".local/share/raye/recovery-key-notice").read_text()
+    text = (home / ".local/share/slate/recovery-key-notice").read_text()
     assert KEY in text
     assert "asks for its password" in text
-    assert (home / ".local/share/raye").stat().st_mode & 0o777 == 0o700
-    for part in (".config", ".config/autostart", ".config/autostart/raye-recovery-key.desktop",
-                 ".local", ".local/share", ".local/share/raye",
-                 ".local/share/raye/recovery-key-notice"):
+    assert (home / ".local/share/slate").stat().st_mode & 0o777 == 0o700
+    for part in (".config", ".config/autostart", ".config/autostart/slate-recovery-key.desktop",
+                 ".local", ".local/share", ".local/share/slate",
+                 ".local/share/slate/recovery-key-notice"):
         assert chowns[str(home / part)] == (1000, 1000)
 
 
@@ -333,7 +333,7 @@ def split_exec(value):
 
 
 def test_exec_line_gives_back_every_argument(enc):
-    argv = ["/bin/sh", "-c", 'kdialog --msgbox "$1"; exec rm -f -- "$0"', "/home/ana/x y.desktop", "Raye Linux",
+    argv = ["/bin/sh", "-c", 'kdialog --msgbox "$1"; exec rm -f -- "$0"', "/home/ana/x y.desktop", "SlateOS",
             "it's 100% \"fine\" $HOME `id` \\ end", ""]
     assert split_exec(enc.desktop_exec(argv)) == argv
     with pytest.raises(ValueError):
@@ -347,20 +347,20 @@ def test_notice_file_runs_the_message_then_removes_itself(enc, tmp_path, chowns)
     # The session starts autostart files through systemd's generator, which
     # reads backslashes only once: no "$", quote or backslash in the line.
     assert not set('$"\\\'`').intersection(line)
-    script = home / ".local/share/raye/recovery-key-notice"
+    script = home / ".local/share/slate/recovery-key-notice"
     # the script as the installed system sees it, not under the target
-    assert split_exec(line[len("Exec="):]) == ["/bin/sh", "/home/ana/.local/share/raye/recovery-key-notice"]
+    assert split_exec(line[len("Exec="):]) == ["/bin/sh", "/home/ana/.local/share/slate/recovery-key-notice"]
     assert script.stat().st_mode & 0o777 == 0o700
     assert chowns[str(script)] == (1000, 1000)
     assert KEY in script.read_text()
-    assert "/home/ana/.config/autostart/raye-recovery-key.desktop" in script.read_text()
+    assert "/home/ana/.config/autostart/slate-recovery-key.desktop" in script.read_text()
 
 
 def test_notice_script_shows_the_text_then_removes_both_files(enc, tmp_path):
     entry, script, seen = tmp_path / "entry.desktop", tmp_path / "it's notice", tmp_path / "seen"
     entry.write_text("x")
     message = enc.notice_text("fr", KEY, True) + " $HOME `id` \"" + "'"
-    script.write_text(enc.notice_script("Raye Linux", message, [str(entry), str(script)]))
+    script.write_text(enc.notice_script("SlateOS", message, [str(entry), str(script)]))
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     fake = bin_dir / "kdialog"
@@ -368,7 +368,7 @@ def test_notice_script_shows_the_text_then_removes_both_files(enc, tmp_path):
     fake.chmod(0o755)
     env = dict(os.environ, PATH=f"{bin_dir}:/usr/bin:/bin")
     subprocess.run(["/bin/sh", str(script)], check=True, env=env)
-    assert seen.read_text().splitlines() == ["--title", "Raye Linux", "--icon", "dialog-password",
+    assert seen.read_text().splitlines() == ["--title", "SlateOS", "--icon", "dialog-password",
                                              "--msgbox", *message.splitlines()]
     assert not entry.exists() and not script.exists()
 
@@ -447,8 +447,8 @@ def test_the_notice_keeps_itself_when_the_box_never_opened(enc, tmp_path):
 
     🚨 The script ran `kdialog ...` and then `exec rm -f` on its own two
     files, whatever kdialog had done. kdialog is NOT a dependency of the
-    installed system: it comes in behind raye-windows-apps, and both
-    debian/control here and iso/packages/raye-base/debian/control say it
+    installed system: it comes in behind slate-windows-apps, and both
+    debian/control here and iso/packages/slate-base/debian/control say it
     is on its way out ("the setup app takes over every dialog box, and
     then kdialog goes", "drop kdialog above once SW-11's runner lands").
     The day it goes, this script would have deleted the only message
@@ -460,7 +460,7 @@ def test_the_notice_keeps_itself_when_the_box_never_opened(enc, tmp_path):
     """
     entry, script = tmp_path / "entry.desktop", tmp_path / "notice"
     entry.write_text("x")
-    script.write_text(enc.notice_script("Raye Linux", "the key is in a file", [str(entry), str(script)]))
+    script.write_text(enc.notice_script("SlateOS", "the key is in a file", [str(entry), str(script)]))
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     missing = bin_dir / "kdialog"

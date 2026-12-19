@@ -1,13 +1,13 @@
 // "Save your recovery key": the first page of the welcome after the first
-// sign-in, and the first Raye window a person sees on an encrypted install.
+// sign-in, and the first Slate window a person sees on an encrypted install.
 //
 // What this page replaces, and why it is not a dialog box. Until
 // 2026-11-06 the installer's encryption job left a kdialog --msgbox in
-// ~/.config/autostart whenever /usr/bin/raye-first-run was not there --
+// ~/.config/autostart whenever /usr/bin/slate-first-run was not there --
 // which was always, because this app had never been written. So the first
-// window after installing Raye was a QtWidgets message box carrying the 48
+// window after installing Slate was a QtWidgets message box carrying the 48
 // digits that open the disk: nothing to copy with, nothing to keep it in,
-// and no Raye look, because kdialog cannot load org.raye.setup at all.
+// and no Slate look, because kdialog cannot load org.slate.setup at all.
 //
 // The page shows the key the way it is written down, offers a way to copy
 // it and a way to keep a copy, says in one sentence what it is for, and
@@ -16,7 +16,7 @@
 // It takes its key as a property and reports what it wants done through
 // signals: no file touched here, so tests drive it with a fake key.
 import QtQuick
-import org.raye.setup
+import org.slate.setup
 
 import "words.js" as W
 

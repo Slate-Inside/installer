@@ -1,0 +1,5 @@
+---
+type:       "job"
+name:       "slatedesktop"
+interface:  "python"
+script:     "main.py"

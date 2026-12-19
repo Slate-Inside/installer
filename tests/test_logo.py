@@ -1,4 +1,4 @@
-"""The old Raye eye is gone from this repository: none of the pictures that
+"""The old Slate eye is gone from this repository: none of the pictures that
 carried it still has the bytes of the old drawing, and each one holds the
 cut triangle (blue to violet, no scanline slices)."""
 import hashlib
@@ -6,7 +6,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OLD = {
-    "etc/calamares/branding/raye/logo.png": "dce820bd1d56f7da6a58a9de79fef48cec4fa7ed7c5a3ac4f65834aa79b18361"
+    "etc/calamares/branding/slate/logo.png": "dce820bd1d56f7da6a58a9de79fef48cec4fa7ed7c5a3ac4f65834aa79b18361"
 }
 
 
@@ -26,4 +26,4 @@ def test_the_pictures_are_the_new_logo():
         # old eye was violet only
         px = [p for p in im.resize((32, 32)).getdata() if p[3] > 200]
         assert px, rel
-        assert sum(1 for r, g, b, a in px if b > r + 60) > len(px) * 0.2, rel
+        assert sum(1 for r, g, b, a in px if abs(b - r) <= 24 and abs(g - r) <= 16) > len(px) * 0.9, rel  # slate grey

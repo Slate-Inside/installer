@@ -1,4 +1,4 @@
-// org.raye.setup: focus order, the states of each control, the pictures,
+// org.slate.setup: focus order, the states of each control, the pictures,
 // the page entrance and reduced motion. Run by ctest (tests/ui).
 //
 // The second TestCase, "Words", runs the pure functions of the branding's
@@ -9,11 +9,11 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import QtTest
-import org.raye.ui as Ui
-import org.raye.setup
+import org.slate.ui as Ui
+import org.slate.setup
 
-import "../../etc/calamares/branding/raye/strings.js" as S
-import "../../etc/calamares/branding/raye/components/Requests.js" as Requests
+import "../../etc/calamares/branding/slate/strings.js" as S
+import "../../etc/calamares/branding/slate/components/Requests.js" as Requests
 
 Item {
     id: root
@@ -67,7 +67,7 @@ Item {
             LinkButton { id: link; text: "Change" }
         }
         PrimaryButton { id: off; text: "Off"; enabled: false }
-        ChoiceCard { id: action; width: 400; accent: true; title: "Install Raye"; illustration: "install" }
+        ChoiceCard { id: action; width: 400; accent: true; title: "Install Slate"; illustration: "install" }
     }
 
     Column {
@@ -376,7 +376,7 @@ Item {
         }
     }
 
-    // --- the words of the branding (etc/calamares/branding/raye) --------
+    // --- the words of the branding (etc/calamares/branding/slate) --------
 
     TestCase {
         name: "Words"
@@ -415,7 +415,7 @@ Item {
             compare(S.beforeKey([]), "beforeTitleDisk")
             // one of each: Windows is in there, so the title may say so
             compare(S.beforeKey(["shared-efi", "hibernated"]), "beforeTitle")
-            // a word raye-preflight might grow and nobody listed: the
+            // a word slate-preflight might grow and nobody listed: the
             // neutral title, never a claim about Windows
             compare(S.beforeKey(["something-new"]), "beforeTitleDisk")
         }
@@ -427,7 +427,7 @@ Item {
                    "the Windows title is the one that may name it")
         }
 
-        // --- while Raye installs ---------------------------------------
+        // --- while Slate installs ---------------------------------------
         //
         // The job names below were read off the installed Calamares 3.3.14
         // on 2026-11-06: the English from each module's pretty_name(), the
@@ -522,7 +522,7 @@ Item {
             }
         }
 
-        // raye-cpu-check's lines, as the first page reads them
+        // slate-cpu-check's lines, as the first page reads them
         function test_cpu_lines_are_read() {
             compare(Requests.parseCpu("level 1\nverdict old\nmissing lahf_lm popcnt\n"),
                     { level: "1", verdict: "old", missing: "lahf_lm popcnt" })
@@ -568,7 +568,7 @@ Item {
         }
 
         // another Linux owning EFI/ubuntu is no longer a reason to worry:
-        // Raye makes its own EFI partition next to it
+        // Slate makes its own EFI partition next to it
         function test_the_welcome_card_warns_only_about_real_trouble() {
             compare(S.warnings(["shared-efi"]).length, 0)
             compare(S.warnings(["linux-hibernated", "shared-efi", "bitlocker", "something-new"]),
