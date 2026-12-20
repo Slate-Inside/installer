@@ -1,7 +1,7 @@
 Source: calamares-settings-slate
 Section: admin
 Priority: optional
-Maintainer: SlateOS Team <bonjour@slateos.invalid>
+Maintainer: SlateOS Team <bonjour@slateinside.com>
 Build-Depends: debhelper-compat (= 13),
                cmake,
                python3:any,

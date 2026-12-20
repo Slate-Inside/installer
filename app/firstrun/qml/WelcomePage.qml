@@ -58,8 +58,8 @@ SetupFrame {
 
         Repeater {
             model: page.last ? [
-                { label: "helpDiscord", url: "https://www.slateos.invalid/discord" },
-                { label: "helpWebsite", url: "https://slateos.invalid" },
+                { label: "helpDiscord", url: "https://www.slateinside.com/discord" },
+                { label: "helpWebsite", url: "https://slateinside.com" },
                 { label: "helpHandbook", url: "https://github.com/Slate-Inside/handbook" }
             ] : []
 
