@@ -1,3 +1,9 @@
+calamares-settings-slate (1.0.6) resolute; urgency=medium
+
+  * SlateOS 1.0: the first release of SlateOS
+
+ -- SlateOS Team <bonjour@slateinside.com>  Sun, 20 Dec 2026 23:39:59 -0700
+
 calamares-settings-slate (1.0.5) resolute; urgency=medium
 
   * The install slideshow shows the same screenshots of the real system as
